@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Inter, JetBrains_Mono } from "next/font/google";
 import { site } from "@/content/site";
 import { LocaleProvider } from "@/i18n/LocaleProvider";
+import { THEME_BOOT_SCRIPT } from "@/lib/theme";
 import "./globals.css";
 
 const body = Inter({ subsets: ["latin", "latin-ext", "cyrillic"], variable: "--font-body" });
@@ -14,9 +15,11 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${body.variable} ${mono.variable}`}>
+    <html lang="en" className={`${body.variable} ${mono.variable}`} suppressHydrationWarning>
       <head>
+        <script dangerouslySetInnerHTML={{ __html: THEME_BOOT_SCRIPT }} />
         <link rel="preconnect" href="https://db.onlinewebfonts.com" crossOrigin="" />
+        <link rel="preload" href="/fonts/df-capital-f.woff2" as="font" type="font/woff2" crossOrigin="" />
       </head>
       <body>
         <LocaleProvider>{children}</LocaleProvider>

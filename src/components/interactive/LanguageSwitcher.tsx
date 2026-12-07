@@ -2,6 +2,7 @@
 
 import { LOCALES } from "@/i18n/dictionaries";
 import { useLocale } from "@/i18n/LocaleProvider";
+import ThemeToggle from "./ThemeToggle";
 import styles from "./interactive.module.css";
 
 export default function LanguageSwitcher() {
@@ -20,6 +21,8 @@ export default function LanguageSwitcher() {
           {l}
         </button>
       ))}
+      <span className={styles.sep} aria-hidden />
+      <ThemeToggle className={styles.themeBtn} />
     </nav>
   );
 }

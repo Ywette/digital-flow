@@ -26,6 +26,13 @@ One black square ties the whole page together:
 | Shared story parts (flow line, bit) | `src/components/landing/services/stories/common.tsx` |
 | Mouse effect | `src/components/interactive/CodeField.tsx` |
 
+## Custom capital "F"
+STCaiyun's own capital F looks like a lowercase "f", so the title uses a tiny
+one-letter font in front of it (`public/fonts/df-capital-f.woff2`, applied only
+to "F" via `unicode-range`). It's drawn from scratch to match STCaiyun's
+proportions; tweak and rebuild with `python scripts/make-capital-f.py`
+(needs `pip install fonttools brotli shapely`).
+
 ## STCaiyun font — before going live
 The title font currently loads from onlinewebfonts.com. That file is the full
 Chinese font (~3 MB) and STCaiyun is a commercial SinoType font.

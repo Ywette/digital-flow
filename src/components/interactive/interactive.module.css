@@ -21,14 +21,15 @@
   will-change: transform;
 }
 
+/* always white: with difference blending it inverts on any background */
 .cursor {
   width: 12px;
   height: 12px;
-  background: var(--white);
+  background: #fff;
 }
 
 .coords {
-  color: var(--white);
+  color: #fff;
   font-size: 0.6rem;
   white-space: pre;
 }
@@ -74,4 +75,66 @@
   pointer-events: none;
   will-change: transform;
   transform: translate(-100px, -100px);
+}
+
+:global([data-theme="dark"]) .scrollBit {
+  background: #fff;
+  box-shadow: 0 0 10px #e879f9, 0 0 22px rgba(167, 139, 250, 0.8);
+}
+
+/* ---------- theme toggle ---------- */
+.sep {
+  width: 1px;
+  margin: 4px 6px;
+  background: var(--line);
+}
+.lang .themeBtn {
+  display: grid;
+  place-items: center;
+  padding: 6px 8px;
+}
+
+/* ---------- dark ambience ---------- */
+.aura {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.8s ease;
+}
+:global([data-theme="dark"]) .aura { opacity: 1; }
+
+.blob {
+  position: absolute;
+  width: 60vmax;
+  height: 60vmax;
+  border-radius: 50%;
+  mix-blend-mode: screen;
+  will-change: transform;
+}
+.b1 { top: -25vmax; left: -15vmax; background: radial-gradient(closest-side, rgba(124, 58, 237, 0.45), transparent); animation: drift1 26s ease-in-out infinite alternate; }
+.b2 { top: 10vmax; right: -25vmax; background: radial-gradient(closest-side, rgba(232, 121, 249, 0.28), transparent); animation: drift2 32s ease-in-out infinite alternate; }
+.b3 { bottom: -30vmax; left: 10vmax; background: radial-gradient(closest-side, rgba(34, 211, 238, 0.22), transparent); animation: drift3 38s ease-in-out infinite alternate; }
+.b4 { bottom: -20vmax; right: -10vmax; background: radial-gradient(closest-side, rgba(251, 113, 133, 0.18), transparent); animation: drift1 44s ease-in-out infinite alternate-reverse; }
+
+.glow {
+  position: absolute;
+  top: -260px;
+  left: -260px;
+  width: 520px;
+  height: 520px;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(167, 139, 250, 0.2), transparent);
+  mix-blend-mode: screen;
+  will-change: transform;
+}
+
+@keyframes drift1 { to { transform: translate(18vmax, 12vmax) scale(1.15); } }
+@keyframes drift2 { to { transform: translate(-16vmax, 14vmax) scale(0.9); } }
+@keyframes drift3 { to { transform: translate(14vmax, -16vmax) scale(1.2); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .blob { animation: none; }
 }

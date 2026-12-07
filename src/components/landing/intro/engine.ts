@@ -1,4 +1,5 @@
 import type { Target } from "./shapes";
+import { auraAt, isDark } from "@/lib/theme";
 
 /**
  * Black-on-white intro. Timeline in seconds:
@@ -41,7 +42,7 @@ const wrap = (v: number, m: number) => ((v % m) + m) % m;
 
 type Particle = {
   bx: number; by: number; f1: number; f2: number; ph1: number; ph2: number; amp: number; drift: number;
-  size: number; alpha: number;
+  size: number; alpha: number; rgb: string;
   aDelay: number;
   target: Target; tDelay: number;
   jx: number; jy: number; arc: number;
@@ -84,12 +85,16 @@ export function createIntroEngine(opts: {
     f1: rand(0.15, 0.5), f2: rand(0.15, 0.5), ph1: rand(0, 6.28), ph2: rand(0, 6.28),
     amp: rand(6, 24), drift: rand(4, 12),
     size: rand(1, 2.4), alpha: rand(0.15, 0.55),
+    rgb: auraAt((target.x - minX) / Math.max(1, maxX - minX)),
     aDelay: Math.random() * T.absorbSpread,
     target,
     tDelay: T.morphSpread * ((target.x - minX) / Math.max(1, maxX - minX)) + rand(0, 0.08),
     jx: rand(-BIT / 2, BIT / 2), jy: rand(-BIT / 2, BIT / 2),
     arc: rand(40, 160) * (Math.random() < 0.5 ? -1 : 1),
   }));
+
+  // the last target is the hero bit – it lands white like the bit itself
+  if (particles.length) particles[particles.length - 1].rgb = "255,255,255";
 
   const tmp = { x: 0, y: 0 };
   const wander = (p: Particle, t: number) => {
@@ -185,6 +190,8 @@ export function createIntroEngine(opts: {
   const frame = () => {
     const t = now();
     ctx.clearRect(0, 0, W, H);
+    const dark = isDark();
+    const ink = dark ? "221,214,254" : "0,0,0";
     const intro = clamp01(t / 0.6);
     const bt = beat(t);
 
@@ -196,10 +203,10 @@ export function createIntroEngine(opts: {
         const k = clamp01((t - T.traceStart - tr.delay) / tr.dur);
         if (k <= 0) continue;
         const d = easeInOutCubic(k) * tr.total;
-        ctx.strokeStyle = `rgba(0,0,0,${0.75 * fade})`;
+        ctx.strokeStyle = `rgba(${ink},${0.75 * fade})`;
         ctx.lineWidth = 1;
         strokeRange(tr, 0, d);
-        ctx.fillStyle = `rgba(0,0,0,${fade})`;
+        ctx.fillStyle = `rgba(${ink},${fade})`;
         for (let v = 1; v < tr.cum.length - 1; v++)
           if (tr.cum[v] <= d) ctx.fillRect(tr.pts[v * 2] - 2, tr.pts[v * 2 + 1] - 2, 4, 4);
         if (k < 1) {
@@ -217,7 +224,7 @@ export function createIntroEngine(opts: {
       const ck = easeOutCubic(clamp01((t - T.chipIn) / 0.4));
       if (ck > 0) {
         const s = CHIP * ck * (1 + 0.08 * bt);
-        ctx.strokeStyle = `rgba(0,0,0,${fade})`;
+        ctx.strokeStyle = `rgba(${ink},${fade})`;
         ctx.lineWidth = 1.5;
         ctx.strokeRect(cx - s, cy - s, s * 2, s * 2);
       }
@@ -227,7 +234,7 @@ export function createIntroEngine(opts: {
     T.beats.forEach((b, i) => {
       const k = (t - b) / 1.1;
       if (k <= 0 || k >= 1) return;
-      ctx.strokeStyle = `rgba(0,0,0,${(1 - k) * (i ? 0.25 : 0.4)})`;
+      ctx.strokeStyle = `rgba(${ink},${(1 - k) * (i ? 0.25 : 0.4)})`;
       ctx.lineWidth = 1;
       const r = CHIP + easeOutCubic(k) * Math.max(W, H) * 0.55;
       ctx.strokeRect(cx - r, cy - r, r * 2, r * 2); // square rings – it's digital
@@ -237,7 +244,7 @@ export function createIntroEngine(opts: {
     let bitSize = BIT * easeOutBack(clamp01((t - T.bitIn) / 0.4)) * (1 + 0.45 * bt);
     bitSize *= 1 - clamp01((t - T.burst) / (T.morphSpread + 0.2));
     if (bitSize > 0.5) {
-      ctx.fillStyle = "#000";
+      ctx.fillStyle = dark ? "#fff" : "#000";
       ctx.fillRect(cx - bitSize / 2, cy - bitSize / 2, bitSize, bitSize);
     }
 
@@ -283,10 +290,10 @@ export function createIntroEngine(opts: {
       if (a <= 0.01) continue;
       if (g > 0) for (const bd of bands) if (y >= bd.y0 && y <= bd.y1) x += bd.dx * g;
       if (g > 0) {
-        ctx.fillStyle = `rgba(0,0,0,${(0.25 * g).toFixed(2)})`;
+        ctx.fillStyle = `rgba(${ink},${(0.25 * g).toFixed(2)})`;
         ctx.fillRect(x - s / 2 + 7 * g, y - s / 2, s, s);
       }
-      ctx.fillStyle = `rgba(0,0,0,${a.toFixed(2)})`;
+      ctx.fillStyle = `rgba(${dark ? p.rgb : ink},${a.toFixed(2)})`;
       ctx.fillRect(x - s / 2, y - s / 2, s, s);
     }
 

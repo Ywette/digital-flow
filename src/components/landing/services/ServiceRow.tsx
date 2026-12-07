@@ -31,7 +31,7 @@ export default function ServiceRow({ id, index }: { id: StoryId; index: number }
 
       {/* hover replays the story */}
       <figure className={styles.stage} onMouseEnter={() => inView && setRun((r) => r + 1)}>
-        <div className={styles.canvas}>
+        <div className={styles.canvas} data-story={id}>
           <Story key={run} play={inView} />
         </div>
         <figcaption className="mono">↳ {service.story}</figcaption>

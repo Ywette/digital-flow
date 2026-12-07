@@ -58,7 +58,7 @@ export function Bit({ play, steps = [] }: StoryProps & { steps?: Step[] }) {
       }
       transition={{ duration: total, times: seq.map((s) => s.at / total), ease: "easeInOut" }}
     >
-      <rect x={-B / 2} y={-B / 2} width={B} height={B} fill="currentColor" />
+      <rect x={-B / 2} y={-B / 2} width={B} height={B} fill="var(--bit, currentColor)" />
     </motion.g>
   );
 }

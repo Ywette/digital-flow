@@ -12,6 +12,7 @@ export type Dictionary = {
   services: Record<StoryId, ServiceCopy>;
   closing: { title: string; text: string; cta: string; note: string };
   languageLabel: string;
+  theme: { toDark: string; toLight: string };
 };
 
 export const dictionaries: Record<Locale, Dictionary> = {
@@ -57,6 +58,7 @@ export const dictionaries: Record<Locale, Dictionary> = {
       note: "A part of every project goes to charity.",
     },
     languageLabel: "Language",
+    theme: { toDark: "Switch to dark mode", toLight: "Switch to light mode" },
   },
 
   lv: {
@@ -95,12 +97,13 @@ export const dictionaries: Record<Locale, Dictionary> = {
       },
     },
     closing: {
-      title: "Ļausim tam plūst.",
+      title: "Lai straume plūst.",
       text: "Pastāstiet par savu projektu. Atbildēsim vienas darba dienas laikā.",
       cta: "Sākt projektu",
       note: "Daļa no katra projekta ienākumiem tiek ziedota labdarībai.",
     },
     languageLabel: "Valoda",
+    theme: { toDark: "Pārslēgt uz tumšo režīmu", toLight: "Pārslēgt uz gaišo režīmu" },
   },
 
   ru: {
@@ -145,5 +148,6 @@ export const dictionaries: Record<Locale, Dictionary> = {
       note: "Часть дохода от каждого проекта идёт на благотворительность.",
     },
     languageLabel: "Язык",
+    theme: { toDark: "Включить тёмную тему", toLight: "Включить светлую тему" },
   },
 };

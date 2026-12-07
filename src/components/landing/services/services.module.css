@@ -17,12 +17,17 @@
   background: var(--black);
   transform-origin: top;
 }
+:global([data-theme="dark"]) .rail { background: rgba(237, 233, 254, 0.08); }
+:global([data-theme="dark"]) .railFill {
+  background: linear-gradient(180deg, #67e8f9, #a78bfa 40%, #e879f9 75%, #fb7185);
+  box-shadow: 0 0 12px rgba(167, 139, 250, 0.6);
+}
 
 .head {
   display: flex;
   justify-content: space-between;
   padding-bottom: 20px;
-  border-bottom: 1px solid var(--black);
+  border-bottom: 1px solid var(--line);
 }
 .head h2 { font-weight: 400; }
 
@@ -32,7 +37,7 @@
   gap: 48px;
   align-items: center;
   padding: 10vh 0;
-  border-bottom: 1px solid var(--black);
+  border-bottom: 1px solid var(--line);
 }
 
 .text h3 {
@@ -57,9 +62,34 @@
 .canvas {
   aspect-ratio: 1;
   width: 100%;
-  background: var(--white);
+  /* light: deep colour per story, faint tint of it behind, the bit stays black */
+  color: var(--accent-light);
+  --bit: #000;
+  background:
+    radial-gradient(closest-side, color-mix(in srgb, var(--accent-light) 9%, transparent), transparent),
+    var(--white);
 }
+
+/* one colour per story: [light theme, dark theme] */
+.canvas[data-story="web"]        { --accent-light: #0891b2; --accent-dark: #67e8f9; }
+.canvas[data-story="automation"] { --accent-light: #16a34a; --accent-dark: #86efac; }
+.canvas[data-story="seo"]        { --accent-light: #d97706; --accent-dark: #fcd34d; }
+.canvas[data-story="ads"]        { --accent-light: #e11d48; --accent-dark: #fb7185; }
+.canvas[data-story="social"]     { --accent-light: #7c3aed; --accent-dark: #c4b5fd; }
+.canvas[data-story="brand"]      { --accent-light: #c026d3; --accent-dark: #f0abfc; }
+
 .stage figcaption { opacity: 0.6; }
+
+/* ---------- dark: glass stages, neon version of each colour ---------- */
+:global([data-theme="dark"]) .canvas {
+  color: var(--accent-dark);
+  --bit: #fff;
+  background: rgba(255, 255, 255, 0.025);
+  border: 1px solid var(--line);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  filter: drop-shadow(0 0 10px color-mix(in srgb, var(--accent-dark) 45%, transparent));
+}
 
 @media (max-width: 720px) {
   .services { padding-left: 32px; }

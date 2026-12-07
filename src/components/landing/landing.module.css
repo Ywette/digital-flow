@@ -26,7 +26,7 @@
 .closing p {
   margin: 24px auto 40px;
   max-width: 40ch;
-  color: rgba(0, 0, 0, 0.6);
+  color: color-mix(in srgb, var(--black) 60%, transparent);
   font-size: 1.05rem;
 }
 
@@ -46,6 +46,25 @@
   color: var(--black);
 }
 
+/* ---------- dark ---------- */
+:global([data-theme="dark"]) .closing h2 {
+  background: var(--aura);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+:global([data-theme="dark"]) .cta {
+  background: linear-gradient(90deg, #a78bfa, #e879f9);
+  border-color: transparent;
+  color: #0b0714;
+  box-shadow: 0 0 32px rgba(232, 121, 249, 0.35);
+  transition: box-shadow 0.3s, transform 0.3s;
+}
+:global([data-theme="dark"]) .cta:hover {
+  box-shadow: 0 0 48px rgba(232, 121, 249, 0.6);
+  transform: translateY(-2px);
+}
+
 .email {
   display: block;
   margin-top: 18px;
@@ -61,6 +80,6 @@
   flex-wrap: wrap;
   margin-top: 22vh;
   padding-top: 20px;
-  border-top: 1px solid var(--black);
+  border-top: 1px solid var(--line);
   opacity: 0.6;
 }

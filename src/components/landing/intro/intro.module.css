@@ -23,6 +23,16 @@
   opacity: 0;
 }
 
+/* dark: the hollow STCaiyun letters filled with the aura gradient */
+:global([data-theme="dark"]) .word {
+  background: var(--aura);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 0 24px rgba(167, 139, 250, 0.35));
+}
+:global([data-theme="dark"]) .bit { background: #fff; }
+
 .baseline {
   display: inline-block;
   width: 0;

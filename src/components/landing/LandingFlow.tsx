@@ -5,6 +5,7 @@ import { MotionConfig, motion } from "motion/react";
 import IntroAnimation from "./intro/IntroAnimation";
 import ServicesSection from "./services/ServicesSection";
 import Closing from "./Closing";
+import Aura from "@/components/interactive/Aura";
 import CodeField from "@/components/interactive/CodeField";
 import Cursor from "@/components/interactive/Cursor";
 import LanguageSwitcher from "@/components/interactive/LanguageSwitcher";
@@ -23,6 +24,7 @@ export default function LandingFlow() {
 
   return (
     <MotionConfig reducedMotion="user">
+      <Aura />
       <CodeField active={ready} />
       <Cursor />
       <LanguageSwitcher />

@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { auraAt, isDark } from "@/lib/theme";
 import styles from "./interactive.module.css";
 
 /**
@@ -66,6 +67,9 @@ export default function CodeField({ active }: { active: boolean }) {
       const dt = Math.min(0.05, (now - last) / 1000);
       last = now;
       ctx.clearRect(0, 0, W, H);
+      const dark = isDark();
+      const inkRgb = dark ? "221,214,254" : "0,0,0";
+      const dot = `rgba(${inkRgb},${dark ? 0.13 : 0.16})`;
 
       // pointer speed boosts the lens a little
       const speed = Math.min(1, Math.hypot(mouse.x - mouse.px, mouse.y - mouse.py) / 40);
@@ -114,10 +118,11 @@ export default function CodeField({ active }: { active: boolean }) {
 
           if (h > 0.12) {
             if (Math.random() < 0.08 + h * 0.25) glyph[idx] = (Math.random() * GLYPHS.length) | 0;
-            ctx.fillStyle = `rgba(0,0,0,${(0.2 + h * 0.8).toFixed(2)})`;
+            const col = dark ? auraAt(x / W) : inkRgb;
+            ctx.fillStyle = `rgba(${col},${(0.2 + h * 0.8).toFixed(2)})`;
             ctx.fillText(GLYPHS[glyph[idx]], x, y);
           } else {
-            ctx.fillStyle = "rgba(0,0,0,0.16)";
+            ctx.fillStyle = dot;
             ctx.fillRect(x - 0.75, y - 0.75, 1.5, 1.5);
           }
         }
