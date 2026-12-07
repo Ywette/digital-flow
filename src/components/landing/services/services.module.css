@@ -1,0 +1,76 @@
+.services {
+  position: relative;
+  padding-left: 56px;
+}
+
+.rail {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 12px;
+  width: 1px;
+  background: rgba(0, 0, 0, 0.12);
+}
+.railFill {
+  position: absolute;
+  inset: 0;
+  background: var(--black);
+  transform-origin: top;
+}
+.railBit {
+  position: absolute;
+  left: -5px;
+  width: 11px;
+  height: 11px;
+  margin-top: -5px;
+  background: var(--black);
+}
+
+.head {
+  display: flex;
+  justify-content: space-between;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--black);
+}
+.head h2 { font-weight: 400; }
+
+.row {
+  display: grid;
+  grid-template-columns: 1fr minmax(240px, 340px);
+  gap: 48px;
+  align-items: center;
+  padding: 10vh 0;
+  border-bottom: 1px solid var(--black);
+}
+
+.text h3 {
+  margin: 14px 0 16px;
+  font-size: clamp(2.2rem, 5vw, 4rem);
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.04em;
+}
+.text p {
+  max-width: 34ch;
+  font-size: 1.05rem;
+  line-height: 1.55;
+  opacity: 0.6;
+}
+
+.stage {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.canvas {
+  aspect-ratio: 1;
+  width: 100%;
+  background: var(--white);
+}
+.stage figcaption { opacity: 0.6; }
+
+@media (max-width: 720px) {
+  .services { padding-left: 32px; }
+  .rail { left: 4px; }
+  .row { grid-template-columns: 1fr; gap: 28px; padding: 8vh 0; }
+}

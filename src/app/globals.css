@@ -1,0 +1,47 @@
+/*
+ * STCaiyun – title font.
+ * NOTE: the remote file is a full CJK font (~3 MB). Once you have a licence,
+ * self-host a subset (only the glyphs of "Digital Flow") in /public/fonts and
+ * put it first in `src` – it will be ~10 KB. See README.
+ */
+@font-face {
+  font-family: "STCaiyun";
+  src:
+    local("STCaiyun"),
+    local("华文彩云"),
+    url("https://db.onlinewebfonts.com/t/c9a01892174c948bbbbe59bf6825a854.woff2") format("woff2"),
+    url("https://db.onlinewebfonts.com/t/c9a01892174c948bbbbe59bf6825a854.woff") format("woff");
+  font-display: swap;
+}
+
+:root {
+  --black: #000;
+  --white: #fff;
+  --max-width: 1120px;
+  --font-title: "STCaiyun", var(--font-body), sans-serif;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+  background: var(--white);
+  color: var(--black);
+  font-family: var(--font-body), system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection { background: var(--black); color: var(--white); }
+
+a { color: inherit; }
+
+/* custom cursor replaces the system one on mouse devices */
+@media (pointer: fine) {
+  html, body, a, button { cursor: none; }
+}
+
+.mono {
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}

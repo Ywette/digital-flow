@@ -1,0 +1,37 @@
+# Digital Flow — landing page
+
+Next.js (App Router) + Motion. Deploy on Vercel as-is.
+
+```
+npm run dev
+npm run build
+```
+
+## Concept: "the bit"
+One black square ties the whole page together:
+- **Intro** – circuit traces and data dust condense into a chip; the bit pulses and unspools into the title.
+- **Cursor** – the cursor *is* the bit (inverts what's under it, shows live coordinates).
+- **Services** – every story starts the same way: a flow line draws in from the left with the bit on its tip, then the bit plays the service's story. Hover a stage to replay.
+- **Background** – a dot matrix that decodes into code glyphs around the pointer; clicks send a ripple.
+
+## Where things live
+| What | File |
+|---|---|
+| Copy (name, tagline, closing) | `src/content/site.ts` |
+| Services + story captions | `src/content/services.ts` |
+| Intro timeline | `src/components/landing/intro/engine.ts` (`T`) |
+| Service stories | `src/components/landing/services/stories/*` |
+| Shared story parts (flow line, bit) | `src/components/landing/services/stories/common.tsx` |
+| Mouse effect | `src/components/interactive/CodeField.tsx` |
+
+## STCaiyun font — before going live
+The title font currently loads from onlinewebfonts.com. That file is the full
+Chinese font (~3 MB) and STCaiyun is a commercial SinoType font.
+
+1. Get a web licence for STCaiyun.
+2. Subset it to the glyphs you need (~10 KB):
+   `pip install fonttools brotli`
+   `pyftsubset STCAIYUN.TTF --text="Digital Flow" --flavor=woff2 --output-file=public/fonts/stcaiyun.woff2`
+3. In `src/app/globals.css`, put `url("/fonts/stcaiyun.woff2") format("woff2")`
+   first in the `@font-face` `src` list and remove the onlinewebfonts URLs
+   (and the `preconnect` in `src/app/layout.tsx`).

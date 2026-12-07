@@ -1,0 +1,75 @@
+.intro {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.title {
+  font-family: var(--font-title);
+  font-weight: 400;
+  font-size: clamp(3rem, 11vw, 9rem);
+  line-height: 1.1;
+  white-space: nowrap;
+  opacity: 0;
+}
+
+.baseline {
+  display: inline-block;
+  width: 0;
+  height: 0;
+}
+
+.title.revealed {
+  opacity: 1;
+  animation: lockIn 0.6s steps(1, end) both;
+}
+
+.tagline {
+  margin-top: 1.25rem;
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity 0.8s 0.3s, transform 0.8s 0.3s;
+}
+.tagline.revealed { opacity: 1; transform: none; }
+
+/* the bit – lands here at the end of the intro, then becomes the scroll cue */
+.bit {
+  display: block;
+  width: 10px;
+  height: 10px;
+  margin-top: 3.5rem;
+  background: var(--black);
+  opacity: 0;
+}
+.bit.revealed {
+  opacity: 1;
+  animation: drop 1.8s cubic-bezier(0.65, 0, 0.35, 1) 1.2s infinite;
+}
+
+@keyframes lockIn {
+  0%   { clip-path: inset(0 0 0 0); transform: translateX(0); }
+  15%  { clip-path: inset(18% 0 52% 0); transform: translateX(-8px); }
+  30%  { clip-path: inset(62% 0 8% 0); transform: translateX(6px); }
+  45%  { clip-path: inset(0 0 0 0); transform: translateX(-2px); }
+  60%, 100% { clip-path: inset(-20% -5%); transform: none; }
+}
+
+@keyframes drop {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(14px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .title.revealed, .bit.revealed { animation: none; }
+  .tagline { transition: none; }
+}
