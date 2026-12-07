@@ -5,12 +5,32 @@ import { auraAt, isDark } from "@/lib/theme";
 import styles from "./interactive.module.css";
 
 /**
- * Background dot-matrix. Around the pointer the dots "decode" into code glyphs
- * that scramble and slowly cool down, leaving a trail. Clicks send a square
- * ripple through the grid; now and then a data packet flows along a row.
+ * Background dot-matrix that "decodes" into code glyphs.
+ *  – Mouse: a narrow lens follows the pointer and leaves a thin trail
+ *    (the whole path between frames is filled, so fast moves stay a line).
+ *    Clicks send a thin square ripple.
+ *  – Touch: every tap launches a "snake" – a one-cell-wide line of glyphs that
+ *    crosses the screen in a new direction each time, wiggling as it goes.
+ *  – Now and then a data packet flows along a row by itself.
  */
 const GAP = 26;
-const LENS = 120;
+const LENS = 52; // px radius around the mouse
+const RIPPLE_BAND = 10;
+// 8 grid directions in circular order (so ±1 = a 45° turn)
+const DIRS: [number, number][] = [[1, 0], [1, 1], [0, 1], [-1, 1], [-1, 0], [-1, -1], [0, -1], [1, -1]];
+
+type Snake = { c: number; r: number; base: number; off: number; acc: number; speed: number; body: number[] };
+const SNAKE_LEN = 16; // cells
+
+/** distance from point (x,y) to segment a→b */
+function segDist(x: number, y: number, ax: number, ay: number, bx: number, by: number) {
+  const vx = bx - ax;
+  const vy = by - ay;
+  const l2 = vx * vx + vy * vy;
+  let t = l2 ? ((x - ax) * vx + (y - ay) * vy) / l2 : 0;
+  t = t < 0 ? 0 : t > 1 ? 1 : t;
+  return Math.hypot(x - ax - vx * t, y - ay - vy * t);
+}
 const GLYPHS = "01{}<>/\\=+*#;:[]()$&%@!?".split("");
 
 export default function CodeField({ active }: { active: boolean }) {
@@ -28,6 +48,8 @@ export default function CodeField({ active }: { active: boolean }) {
     const mouse = { x: -1e4, y: -1e4, px: -1e4, py: -1e4 };
     const ripples: { x: number; y: number; t: number }[] = [];
     const packets: { row: number; col: number; dir: number; speed: number; len: number }[] = [];
+    const snakes: Snake[] = [];
+    let lastBase = -1;
 
     const setup = () => {
       W = window.innerWidth;
@@ -49,11 +71,32 @@ export default function CodeField({ active }: { active: boolean }) {
     };
     setup();
 
+    const spawnSnake = (x: number, y: number) => {
+      let base: number;
+      do base = (Math.random() * DIRS.length) | 0;
+      while (base === lastBase); // a new direction every time
+      lastBase = base;
+      snakes.push({
+        c: Math.round((x - ox) / GAP),
+        r: Math.round((y - oy) / GAP),
+        base,
+        off: 0,
+        acc: 0,
+        speed: 30 + Math.random() * 10, // cells per second
+        body: [],
+      });
+      if (snakes.length > 6) snakes.shift();
+    };
+
     const onMove = (e: PointerEvent) => {
+      if (e.pointerType !== "mouse") return; // touch gets snakes instead of a lens
       mouse.x = e.clientX;
       mouse.y = e.clientY;
     };
-    const onDown = (e: PointerEvent) => ripples.push({ x: e.clientX, y: e.clientY, t: performance.now() });
+    const onDown = (e: PointerEvent) => {
+      if (e.pointerType === "mouse") ripples.push({ x: e.clientX, y: e.clientY, t: performance.now() });
+      else spawnSnake(e.clientX, e.clientY);
+    };
     const onLeave = () => (mouse.x = mouse.y = -1e4);
     window.addEventListener("pointermove", onMove, { passive: true });
     window.addEventListener("pointerdown", onDown, { passive: true });
@@ -71,11 +114,37 @@ export default function CodeField({ active }: { active: boolean }) {
       const inkRgb = dark ? "221,214,254" : "0,0,0";
       const dot = `rgba(${inkRgb},${dark ? 0.13 : 0.16})`;
 
-      // pointer speed boosts the lens a little
-      const speed = Math.min(1, Math.hypot(mouse.x - mouse.px, mouse.y - mouse.py) / 40);
+      // the lens covers the whole path since the last frame → a continuous thin line
+      if (Math.hypot(mouse.x - mouse.px, mouse.y - mouse.py) > 400) {
+        mouse.px = mouse.x; // pointer just entered – don't draw a line from off-screen
+        mouse.py = mouse.y;
+      }
+      const ax = mouse.px, ay = mouse.py, bx = mouse.x, by = mouse.y;
       mouse.px = mouse.x;
       mouse.py = mouse.y;
-      const lens = LENS * (0.85 + 0.35 * speed);
+
+      // snakes: step cell by cell, wiggling ±45° around their heading
+      for (let i = snakes.length - 1; i >= 0; i--) {
+        const s = snakes[i];
+        s.acc += s.speed * dt;
+        while (s.acc >= 1) {
+          s.acc -= 1;
+          if (Math.random() < 0.22) {
+            const choices = [-1, 0, 1].filter((o) => o !== s.off);
+            s.off = choices[(Math.random() * choices.length) | 0];
+          }
+          const [dc, dr] = DIRS[(s.base + s.off + DIRS.length) % DIRS.length];
+          s.c += dc;
+          s.r += dr;
+          if (s.c >= 0 && s.c < cols && s.r >= 0 && s.r < rows) {
+            s.body.unshift(s.r * cols + s.c);
+            if (s.body.length > SNAKE_LEN) s.body.pop();
+          }
+        }
+        // keep the body lit: bright head, fading tail (it cools off once the snake has passed)
+        s.body.forEach((idx, k) => (heat[idx] = Math.max(heat[idx], 1 - (k / SNAKE_LEN) * 0.75)));
+        if (s.c < -3 || s.c > cols + 3 || s.r < -3 || s.r > rows + 3) snakes.splice(i, 1);
+      }
 
       // spawn packets
       if (!reduce && Math.random() < dt * 0.6 && packets.length < 3) {
@@ -106,15 +175,16 @@ export default function CodeField({ active }: { active: boolean }) {
           const y = oy + r * GAP;
 
           let h = heat[idx] * cool;
-          const d = Math.hypot(x - mouse.x, y - mouse.y);
-          if (d < lens) h = Math.max(h, 1 - d / lens);
+          const d = segDist(x, y, ax, ay, bx, by);
+          if (d < LENS) h = Math.max(h, 1 - d / LENS);
+          heat[idx] = h;
+          // ripples are drawn on top but never stored, so they stay a thin ring
           for (const rp of ripples) {
             const R = ((now - rp.t) / 1000) * 700;
             const dd = Math.max(Math.abs(x - rp.x), Math.abs(y - rp.y)); // square wave
-            const k = 1 - Math.abs(dd - R) / 22;
+            const k = 1 - Math.abs(dd - R) / RIPPLE_BAND;
             if (k > 0) h = Math.max(h, k * (1 - (now - rp.t) / 1400));
           }
-          heat[idx] = h;
 
           if (h > 0.12) {
             if (Math.random() < 0.08 + h * 0.25) glyph[idx] = (Math.random() * GLYPHS.length) | 0;
