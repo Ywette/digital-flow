@@ -2,16 +2,19 @@
 
 import { useRef, useState } from "react";
 import { motion, useInView } from "motion/react";
-import type { Service } from "@/content/services";
+import type { StoryId } from "@/content/services";
+import { useLocale } from "@/i18n/LocaleProvider";
 import { easeOut } from "@/lib/motion";
 import { STORIES } from "./stories";
 import styles from "./services.module.css";
 
-export default function ServiceRow({ service, index }: { service: Service; index: number }) {
+export default function ServiceRow({ id, index }: { id: StoryId; index: number }) {
+  const { t } = useLocale();
+  const service = t.services[id];
   const ref = useRef<HTMLElement>(null);
   const inView = useInView(ref, { once: true, amount: 0.5 });
   const [run, setRun] = useState(0);
-  const Story = STORIES[service.id];
+  const Story = STORIES[id];
 
   return (
     <article ref={ref} className={styles.row}>

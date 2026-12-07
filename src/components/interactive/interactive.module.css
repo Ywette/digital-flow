@@ -36,3 +36,42 @@
 @media (pointer: coarse) {
   .cursor, .coords { display: none; }
 }
+
+/* ---------- language switcher ---------- */
+.lang {
+  position: fixed;
+  top: 20px;
+  right: 24px;
+  z-index: 50;
+  display: flex;
+  gap: 2px;
+}
+.lang button {
+  font: inherit;
+  letter-spacing: inherit;
+  text-transform: inherit;
+  padding: 6px 9px;
+  background: var(--white);
+  color: var(--black);
+  border: 1px solid transparent;
+  transition: border-color 0.2s;
+}
+.lang button:hover { border-color: var(--black); }
+.lang .langActive {
+  background: var(--black);
+  color: var(--white);
+}
+
+/* ---------- the bit that follows scrolling ---------- */
+.scrollBit {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 40;
+  width: 10px;
+  height: 10px;
+  background: var(--black);
+  pointer-events: none;
+  will-change: transform;
+  transform: translate(-100px, -100px);
+}

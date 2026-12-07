@@ -7,6 +7,9 @@ import ServicesSection from "./services/ServicesSection";
 import Closing from "./Closing";
 import CodeField from "@/components/interactive/CodeField";
 import Cursor from "@/components/interactive/Cursor";
+import LanguageSwitcher from "@/components/interactive/LanguageSwitcher";
+import ScrollBit from "@/components/interactive/ScrollBit";
+import SmoothScroll from "@/components/interactive/SmoothScroll";
 import { ease } from "@/lib/motion";
 import styles from "./landing.module.css";
 
@@ -22,6 +25,8 @@ export default function LandingFlow() {
     <MotionConfig reducedMotion="user">
       <CodeField active={ready} />
       <Cursor />
+      <LanguageSwitcher />
+      <SmoothScroll />
       <main className={styles.main}>
         <motion.section
           className={styles.hero}
@@ -36,6 +41,7 @@ export default function LandingFlow() {
           <>
             <ServicesSection />
             <Closing />
+            <ScrollBit />
           </>
         )}
       </main>

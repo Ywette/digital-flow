@@ -1,32 +1,32 @@
 "use client";
 
 import { useRef } from "react";
-import { motion, useScroll, useSpring, useTransform } from "motion/react";
+import { motion, useScroll } from "motion/react";
 import { services } from "@/content/services";
 import ServiceRow from "./ServiceRow";
+import { useLocale } from "@/i18n/LocaleProvider";
 import styles from "./services.module.css";
 
-/** Services list with a scroll-linked flow rail; the bit rides down it. */
+/** Services list with a scroll-linked flow rail. */
 export default function ServicesSection() {
   const ref = useRef<HTMLElement>(null);
+  const { t } = useLocale();
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start 60%", "end 60%"] });
-  const progress = useSpring(scrollYProgress, { stiffness: 140, damping: 30 });
-  const top = useTransform(progress, (v) => `${v * 100}%`);
 
   return (
     <section ref={ref} className={styles.services} aria-labelledby="services-title">
-      <div className={styles.rail} aria-hidden>
-        <motion.div className={styles.railFill} style={{ scaleY: progress }} />
-        <motion.div className={styles.railBit} style={{ top }} />
+      {/* the bit itself is drawn by <ScrollBit />, riding the head of this rail */}
+      <div id="flow-rail" className={styles.rail} aria-hidden>
+        <motion.div className={styles.railFill} style={{ scaleY: scrollYProgress }} />
       </div>
 
       <header className={styles.head}>
-        <h2 id="services-title" className="mono">Services</h2>
+        <h2 id="services-title" className="mono">{t.servicesLabel}</h2>
         <span className="mono">({String(services.length).padStart(2, "0")})</span>
       </header>
 
-      {services.map((s, i) => (
-        <ServiceRow key={s.id} service={s} index={i} />
+      {services.map((id, i) => (
+        <ServiceRow key={id} id={id} index={i} />
       ))}
     </section>
   );

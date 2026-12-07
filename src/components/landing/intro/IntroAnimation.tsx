@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { site } from "@/content/site";
+import { useLocale } from "@/i18n/LocaleProvider";
 import { createIntroEngine, type IntroEngine } from "./engine";
 import { sampleBox, sampleText } from "./shapes";
 import styles from "./intro.module.css";
@@ -22,6 +23,7 @@ export default function IntroAnimation({ onComplete }: Props) {
   const bitRef = useRef<HTMLSpanElement>(null);
   const onCompleteRef = useRef(onComplete);
   const [revealed, setRevealed] = useState(false);
+  const { t } = useLocale();
 
   useEffect(() => {
     onCompleteRef.current = onComplete;
@@ -75,8 +77,8 @@ export default function IntroAnimation({ onComplete }: Props) {
           <span ref={baselineRef} className={styles.baseline} />
         </span>
       </h1>
-      <p className={`mono ${styles.tagline}${r}`}>{site.tagline}</p>
-      <span ref={bitRef} className={styles.bit + r} aria-hidden />
+      <p className={`mono ${styles.tagline}${r}`}>{t.tagline}</p>
+      <span ref={bitRef} id="hero-bit" className={styles.bit + r} aria-hidden />
     </div>
   );
 }

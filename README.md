@@ -17,8 +17,10 @@ One black square ties the whole page together:
 ## Where things live
 | What | File |
 |---|---|
-| Copy (name, tagline, closing) | `src/content/site.ts` |
-| Services + story captions | `src/content/services.ts` |
+| All text, per language (LV / EN / RU) | `src/i18n/dictionaries.ts` |
+| Name, email | `src/content/site.ts` |
+| Service order | `src/content/services.ts` |
+| Scroll-following bit | `src/components/interactive/ScrollBit.tsx` |
 | Intro timeline | `src/components/landing/intro/engine.ts` (`T`) |
 | Service stories | `src/components/landing/services/stories/*` |
 | Shared story parts (flow line, bit) | `src/components/landing/services/stories/common.tsx` |
