@@ -3,7 +3,7 @@ import { Inter, JetBrains_Mono } from "next/font/google";
 import { site } from "@/content/site";
 import { LocaleProvider } from "@/i18n/LocaleProvider";
 import { DEFAULT_LOCALE, LOCALES, dictionaries, isLocale } from "@/i18n/dictionaries";
-import { THEME_BOOT_SCRIPT } from "@/lib/theme";
+import { DEFAULT_THEME, THEME_BOOT_SCRIPT } from "@/lib/theme";
 import { getSiteOrigin } from "@/lib/site-origin";
 import { INTRO_BOOT_SCRIPT } from "@/components/landing/intro/bootstrap";
 import "../globals.css";
@@ -44,7 +44,7 @@ export default async function RootLayout({ children, params }: LocaleParams & { 
   const { locale } = await params;
   const language = isLocale(locale) ? locale : DEFAULT_LOCALE;
   return (
-    <html lang={language} className={`${body.variable} ${mono.variable}`} suppressHydrationWarning>
+    <html lang={language} className={`${body.variable} ${mono.variable}`} data-theme={DEFAULT_THEME} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: THEME_BOOT_SCRIPT }} />
         <script dangerouslySetInnerHTML={{ __html: INTRO_BOOT_SCRIPT }} />

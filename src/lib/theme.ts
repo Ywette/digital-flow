@@ -1,5 +1,6 @@
 export type Theme = "light" | "dark";
 export const THEME_KEY = "df-theme";
+export const DEFAULT_THEME: Theme = "dark";
 
 export const isDark = () =>
   typeof document !== "undefined" && document.documentElement.dataset.theme === "dark";
@@ -9,8 +10,8 @@ export function applyTheme(t: Theme) {
   localStorage.setItem(THEME_KEY, t);
 }
 
-/** Runs before first paint (inlined in <head>) so dark visitors never see a light flash. */
-export const THEME_BOOT_SCRIPT = `try{if(localStorage.getItem("${THEME_KEY}")==="dark")document.documentElement.dataset.theme="dark"}catch(e){}`;
+/** Restores a saved theme before first paint. */
+export const THEME_BOOT_SCRIPT = `try{const theme=localStorage.getItem("${THEME_KEY}");if(theme==="light"||theme==="dark")document.documentElement.dataset.theme=theme}catch(e){}`;
 
 /** "ink" colour for canvases, as an "r,g,b" string. */
 export const ink = () => (isDark() ? "221,214,254" : "0,0,0");

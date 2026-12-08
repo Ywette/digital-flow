@@ -1,13 +1,13 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { applyTheme, isDark, type Theme } from "@/lib/theme";
+import { applyTheme, DEFAULT_THEME, isDark, type Theme } from "@/lib/theme";
 import { useLocale } from "@/i18n/LocaleProvider";
 
 /** Half-filled square: the bit, switching sides. */
 export default function ThemeToggle({ className }: { className?: string }) {
   const { t } = useLocale();
-  const [theme, setTheme] = useState<Theme>("light");
+  const [theme, setTheme] = useState<Theme>(DEFAULT_THEME);
   useEffect(() => setTheme(isDark() ? "dark" : "light"), []);
 
   const next: Theme = theme === "dark" ? "light" : "dark";
