@@ -46,14 +46,6 @@ export default function LandingFlow() {
     };
   }, []);
 
-  useEffect(() => {
-    if (!ready) return;
-    const fragment = window.location.hash.slice(1);
-    if (sections.some((section) => section === fragment)) {
-      document.getElementById(fragment)?.scrollIntoView();
-    }
-  }, [ready]);
-
   return (
     <MotionConfig reducedMotion="user">
       <Aura />
