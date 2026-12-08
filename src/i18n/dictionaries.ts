@@ -4,10 +4,15 @@ export const LOCALES = ["lv", "en", "ru"] as const;
 export type Locale = (typeof LOCALES)[number];
 export const DEFAULT_LOCALE: Locale = "en";
 
+export function isLocale(value: string): value is Locale {
+  return LOCALES.some((locale) => locale === value);
+}
+
 type ServiceCopy = { title: string; description: string; deliverables: string[]; story: string };
 
 export type Dictionary = {
   tagline: string;
+  metaDescription: string;
   navigation: {
     label: string;
     footerLabel: string;
@@ -31,6 +36,7 @@ export type Dictionary = {
 export const dictionaries: Record<Locale, Dictionary> = {
   en: {
     tagline: "Web Development, Digital Marketing & Workflow Automation",
+    metaDescription: "Digital Flow builds websites and web apps, automates business workflows, and helps companies reach customers through SEO and digital marketing.",
     navigation: {
       label: "Main navigation",
       footerLabel: "Footer navigation",
@@ -171,6 +177,7 @@ export const dictionaries: Record<Locale, Dictionary> = {
 
   lv: {
     tagline: "Tīmekļa izstrāde, digitālais mārketings un darbplūsmu automatizācija",
+    metaDescription: "Digital Flow izstrādā mājaslapas un tīmekļa lietotnes, automatizē biznesa procesus un palīdz uzņēmumiem sasniegt klientus ar SEO un digitālo mārketingu.",
     navigation: {
       label: "Galvenā navigācija",
       footerLabel: "Kājenes navigācija",
@@ -299,6 +306,7 @@ export const dictionaries: Record<Locale, Dictionary> = {
 
   ru: {
     tagline: "Веб-разработка, цифровой маркетинг и автоматизация рабочих процессов",
+    metaDescription: "Digital Flow создаёт сайты и веб-приложения, автоматизирует бизнес-процессы и помогает компаниям привлекать клиентов с помощью SEO и цифрового маркетинга.",
     navigation: {
       label: "Основная навигация",
       footerLabel: "Навигация в подвале",

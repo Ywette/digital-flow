@@ -7,6 +7,16 @@ npm run dev
 npm run build
 ```
 
+The homepage is available at `/en`, `/lv` and `/ru`. The root URL redirects
+to `/en`. The current public URL is `https://digital-flow-one.vercel.app`.
+Canonical URLs, language alternates, `/sitemap.xml` and `/robots.txt` use the
+Vercel production domain when available. Set `SITE_URL` to override it.
+
+In Google Search Console, add the public site as a URL-prefix property. For
+HTML-tag verification, set `GOOGLE_SITE_VERIFICATION` in Vercel to the tag's
+`content` value and redeploy. After verification, submit `sitemap.xml` and
+inspect the three language URLs.
+
 ## Concept: "the bit"
 One black square ties the whole page together:
 - **Intro** – circuit traces and data dust condense into a chip; the bit pulses and unspools into the title.
@@ -31,7 +41,7 @@ STCaiyun's own capital F looks like a lowercase "f", so the title uses a tiny
 one-letter font in front of it (`public/fonts/df-capital-f.woff2`, applied only
 to "F" via `unicode-range`). It's drawn from scratch to match STCaiyun's
 proportions; tweak and rebuild with `python scripts/make-capital-f.py`
-(needs `pip install fonttools brotli shapely`).
+(needs `pip install fonttools brotli`).
 
 ## STCaiyun font — before going live
 The title font currently loads from onlinewebfonts.com. That file is the full

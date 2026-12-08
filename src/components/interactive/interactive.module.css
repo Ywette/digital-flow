@@ -43,19 +43,22 @@
   display: flex;
   gap: 2px;
 }
-.lang button {
+.lang :is(a, button) {
+  display: grid;
+  place-items: center;
   min-width: 44px;
   min-height: 44px;
   font: inherit;
   letter-spacing: inherit;
   text-transform: inherit;
+  text-decoration: none;
   padding: 6px 9px;
   background: var(--white);
   color: var(--black);
   border: 1px solid transparent;
   transition: border-color 0.2s;
 }
-.lang button:hover { border-color: var(--black); }
+.lang :is(a, button):hover { border-color: var(--black); }
 .lang .langActive {
   background: var(--black);
   color: var(--white);

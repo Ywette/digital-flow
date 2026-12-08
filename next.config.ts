@@ -6,6 +6,8 @@ const nextConfig: NextConfig = {
   distDir: process.env.NEXT_DIST_DIR || ".next",
   // pin the project root (a stray lockfile in a parent folder confuses Next)
   outputFileTracingRoot: path.join(__dirname),
+  // Keep the language alternates in the initial document head.
+  htmlLimitedBots: /.*/,
 };
 
 export default nextConfig;
