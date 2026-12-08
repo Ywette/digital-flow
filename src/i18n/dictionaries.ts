@@ -22,7 +22,7 @@ export type Dictionary = {
   about: { label: string; title: string; paragraphs: string[]; principles: string[] };
   footerTagline: string;
   charityNote: string;
-  closing: { title: string; text: string; cta: string; note: string };
+  closing: { title: string; text: string; cta: string; reserveCall: string; note: string };
   languageLabel: string;
   theme: { toDark: string; toLight: string };
 };
@@ -154,6 +154,7 @@ export const dictionaries: Record<Locale, Dictionary> = {
       title: "Let's make it flow.",
       text: "Have a project in mind, a process you want to improve or an idea you would like to explore? Let's discuss how Digital Flow can help.",
       cta: "Start a project",
+      reserveCall: "Reserve a call",
       note: "Tell us what you need. We'll take it from there.",
     },
     footerTagline: "Digital solutions. Designed to flow.",
@@ -288,6 +289,7 @@ export const dictionaries: Record<Locale, Dictionary> = {
       title: "Lai straume plūst.",
       text: "Vai jums ir padomā projekts, process, ko vēlaties uzlabot, vai ideja, ko vēlaties izpētīt? Apspriedīsim, kā Digital Flow var palīdzēt.",
       cta: "Sākt projektu",
+      reserveCall: "Rezervēt zvanu",
       note: "Pastāstiet, kas jums nepieciešams. Mēs parūpēsimies par nākamajiem soļiem.",
     },
     footerTagline: "Digitāli risinājumi raitākam darbam.",
@@ -422,6 +424,7 @@ export const dictionaries: Record<Locale, Dictionary> = {
       title: "Запустим поток.",
       text: "Задумали проект, хотите улучшить процесс или изучить новую идею? Давайте обсудим, чем Digital Flow может помочь.",
       cta: "Начать проект",
+      reserveCall: "Забронировать звонок",
       note: "Расскажите, что вам нужно. Мы возьмём на себя следующие шаги.",
     },
     footerTagline: "Цифровые решения для слаженной работы.",

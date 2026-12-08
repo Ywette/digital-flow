@@ -105,7 +105,7 @@ export default function LandingFlow() {
         <footer className={styles.footer}>
           <div className={styles.footerInner}>
             <div>
-              <strong>{site.name}</strong>
+              <strong>© {new Date().getFullYear()} {site.name}</strong>
               <p>{footerTagline}</p>
             </div>
             <nav className={styles.links} aria-label={navigation.footerLabel}>
@@ -113,12 +113,11 @@ export default function LandingFlow() {
                 <a key={section} href={`#${section}`}>{navigation[section]}</a>
               ))}
             </nav>
-            <p>© {new Date().getFullYear()} {site.name}</p>
+            <p className={styles.charityNote}>
+              <span className="color-pulse" aria-hidden="true">♥</span>
+              {charityNote}
+            </p>
           </div>
-          <p className={styles.charityNote}>
-            <span className="color-pulse" aria-hidden="true">♥</span>
-            {charityNote}
-          </p>
         </footer>
       )}
     </MotionConfig>

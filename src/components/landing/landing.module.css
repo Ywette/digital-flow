@@ -198,6 +198,12 @@
   box-shadow: none;
   transform: none;
 }
+.contactActions {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
 .closing .contactNote { margin: 16px auto 0; font-size: 0.95rem; }
 
 .footer {
@@ -223,10 +229,7 @@
   display: flex;
   align-items: baseline;
   gap: 8px;
-  margin-top: 16px;
-  color: var(--secondary);
-  font-size: 0.875rem;
-  line-height: 1.6;
+  max-width: 36ch;
 }
 .charityNote span {
   --pulse-base: var(--black);

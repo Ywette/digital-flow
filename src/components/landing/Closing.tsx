@@ -21,15 +21,20 @@ export default function Closing() {
       <motion.h2 id="contact-title" {...up(0)}>{closing.title}</motion.h2>
       <motion.p {...up(0.1)}>{closing.text}</motion.p>
       <motion.div {...up(0.2)}>
-        {email ? (
-          <a className={styles.cta} href={`mailto:${email}`}>
-            {closing.cta} <span aria-hidden>→</span>
-          </a>
-        ) : (
+        <div className={styles.contactActions}>
+          {email ? (
+            <a className={styles.cta} href={`mailto:${email}`}>
+              {closing.cta} <span aria-hidden>→</span>
+            </a>
+          ) : (
+            <button type="button" className={styles.cta} disabled>
+              {closing.cta} <span aria-hidden>→</span>
+            </button>
+          )}
           <button type="button" className={styles.cta} disabled>
-            {closing.cta} <span aria-hidden>→</span>
+            {closing.reserveCall}
           </button>
-        )}
+        </div>
         <p className={styles.contactNote}>{closing.note}</p>
       </motion.div>
     </section>
