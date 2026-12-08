@@ -67,7 +67,7 @@ export default function AdsStory({ play }: StoryProps) {
         <path d="M-22 0 H-9 M9 0 H22 M0 -22 V-9 M0 9 V22" stroke="currentColor" />
       </motion.g>
 
-      <Bit play={play} steps={[{ at: A + 2.65, s: 1 }, { at: A + 2.8, s: 1.6 }, { at: A + 3.0, s: 1 }]} />
+      <Bit play={play} pulseAfter={A + 3.2} steps={[{ at: A + 2.65, s: 1 }, { at: A + 2.8, s: 1.6 }, { at: A + 3.0, s: 1 }]} />
     </Stage>
   );
 }

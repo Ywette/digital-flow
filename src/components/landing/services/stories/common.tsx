@@ -1,6 +1,7 @@
 "use client";
 
 import { motion, type TargetAndTransition, type Transition } from "motion/react";
+import type { CSSProperties } from "react";
 import { ease } from "@/lib/motion";
 
 /**
@@ -44,7 +45,7 @@ export function FlowIn({ play }: StoryProps) {
 type Step = { at: number; x?: number; y?: number; s?: number; o?: number };
 
 /** The bit. Always enters along the flow line, then follows `steps` (absolute seconds). */
-export function Bit({ play, steps = [] }: StoryProps & { steps?: Step[] }) {
+export function Bit({ play, steps = [], pulseAfter = 0 }: StoryProps & { steps?: Step[]; pulseAfter?: number }) {
   const seq = [{ at: 0, x: 0, y: C, s: 1, o: 1 }];
   for (const st of [{ at: ARRIVE, x: C }, ...steps]) seq.push({ ...seq[seq.length - 1], ...st });
   const total = seq[seq.length - 1].at;
@@ -58,7 +59,16 @@ export function Bit({ play, steps = [] }: StoryProps & { steps?: Step[] }) {
       }
       transition={{ duration: total, times: seq.map((s) => s.at / total), ease: "easeInOut" }}
     >
-      <rect x={-B / 2} y={-B / 2} width={B} height={B} fill="var(--bit, currentColor)" />
+      <rect
+        x={-B / 2}
+        y={-B / 2}
+        width={B}
+        height={B}
+        fill="currentColor"
+        color="var(--bit)"
+        className={play ? "color-pulse" : undefined}
+        style={{ "--pulse-delay": `${Math.max(total, pulseAfter)}s` } as CSSProperties}
+      />
     </motion.g>
   );
 }

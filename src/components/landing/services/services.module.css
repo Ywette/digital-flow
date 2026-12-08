@@ -88,6 +88,8 @@
   /* light: deep colour per story, faint tint of it behind, the bit stays black */
   color: var(--accent-light);
   --bit: #000;
+  --pulse-base: var(--bit);
+  --pulse-accent: var(--accent-light);
   background:
     radial-gradient(closest-side, color-mix(in srgb, var(--accent-light) 9%, transparent), transparent),
     var(--white);
@@ -110,12 +112,14 @@
   color: var(--secondary);
   letter-spacing: 0.06em;
   line-height: 1.5;
+  text-align: end;
 }
 
 /* ---------- dark: glass stages, neon version of each colour ---------- */
 :global([data-theme="dark"]) .canvas {
   color: var(--accent-dark);
   --bit: #fff;
+  --pulse-accent: var(--accent-dark);
   background: rgba(255, 255, 255, 0.025);
   border: 1px solid var(--line);
   backdrop-filter: blur(8px);
@@ -127,7 +131,7 @@
   .services { padding-left: 32px; }
   .rail { left: 4px; }
   .row { grid-template-columns: minmax(0, 1fr); gap: 24px; padding: clamp(24px, 5.5vh, 48px) 0; }
-  .stage { max-width: 340px; }
+  .canvas { max-width: 340px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .text > span { opacity: 1 !important; transform: none !important; }

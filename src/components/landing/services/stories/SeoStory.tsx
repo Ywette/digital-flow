@@ -51,6 +51,7 @@ export default function SeoStory({ play }: StoryProps) {
 
       <Bit
         play={play}
+        pulseAfter={ts[ts.length - 1] + 0.55}
         steps={[
           { at: A + 0.5, x: 48, y: 180 },
           ...ts.slice(1).map((at, i) => ({ at, y: ys[i + 1] })),

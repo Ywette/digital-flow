@@ -40,7 +40,7 @@
 /* Dark: deep violet-black with aura colours */
 [data-theme="dark"] {
   --black: #ede9fe;
-  --white: #0b0714;
+  --white: #050409;
   --line: rgba(237, 233, 254, 0.16);
   --bit: #fff;
   --aura: linear-gradient(90deg, #67e8f9, #a78bfa 38%, #e879f9 70%, #fb7185);
@@ -50,7 +50,10 @@
 * { box-sizing: border-box; margin: 0; padding: 0; }
 
 /* Keep the existing flying glyphs within the page's horizontal scroll area. */
-html { overflow-x: clip; }
+html {
+  overflow-x: clip;
+  scroll-padding-block-start: var(--header-height, 0px);
+}
 [id][tabindex="-1"] { scroll-margin-block-start: 20px; }
 :is(a, button):focus-visible {
   outline: 2px solid currentColor;
@@ -68,6 +71,23 @@ html, body {
 ::selection { background: var(--black); color: var(--white); }
 
 a { color: inherit; }
+
+.color-pulse {
+  animation: color-pulse 4.4s ease-in-out var(--pulse-delay, 0s) infinite;
+}
+
+@keyframes color-pulse {
+  0%, 100% { color: var(--pulse-base); opacity: 1; scale: var(--pulse-peak-scale, 1); }
+  23% { color: var(--pulse-base); opacity: 0; scale: 1; }
+  27% { color: var(--pulse-accent); opacity: 0; scale: 1; }
+  50% { color: var(--pulse-accent); opacity: 1; scale: var(--pulse-peak-scale, 1); }
+  73% { color: var(--pulse-accent); opacity: 0; scale: 1; }
+  77% { color: var(--pulse-base); opacity: 0; scale: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .color-pulse { animation: none; }
+}
 
 /* custom cursor replaces the system one on mouse devices */
 @media (pointer: fine) {

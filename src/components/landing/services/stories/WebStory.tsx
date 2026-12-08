@@ -5,7 +5,9 @@ import { ARRIVE as A, B, Bit, FlowIn, Stage, anim, type StoryProps } from "./com
 
 /** One bit becomes a website: the bit unfolds into a browser, the layout snaps in. */
 export default function WebStory({ play }: StoryProps) {
-  const block = (i: number) => anim(play, { opacity: 0, y: 8 }, { opacity: 1, y: 0 }, A + 1.0 + i * 0.12, 0.35);
+  const blockDelay = (i: number) => A + 1 + i * 0.12;
+  const blockDuration = 0.35;
+  const block = (i: number) => anim(play, { opacity: 0, y: 8 }, { opacity: 1, y: 0 }, blockDelay(i), blockDuration);
   return (
     <Stage>
       <FlowIn play={play} />
@@ -37,7 +39,7 @@ export default function WebStory({ play }: StoryProps) {
       <motion.rect x={44} y={168} width={152} height={4} fill="currentColor" fillOpacity={0.25} {...block(4)} />
 
       {/* the bit becomes the first window dot */}
-      <Bit play={play} steps={[{ at: A + 0.6, x: 42, y: 62, s: 0.5 }]} />
+      <Bit play={play} pulseAfter={blockDelay(4) + blockDuration} steps={[{ at: A + 0.6, x: 42, y: 62, s: 0.5 }]} />
     </Stage>
   );
 }

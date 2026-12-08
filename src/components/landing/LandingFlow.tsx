@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { MotionConfig, motion } from "motion/react";
 import IntroAnimation from "./intro/IntroAnimation";
 import ServicesSection from "./services/ServicesSection";
@@ -26,7 +26,25 @@ const sections = ["home", "services", "about", "contact"] as const;
  */
 export default function LandingFlow() {
   const [ready, setReady] = useState(false);
-  const { navigation, hero, footerTagline } = useLocale().t;
+  const headerRef = useRef<HTMLElement>(null);
+  const { navigation, hero, footerTagline, charityNote } = useLocale().t;
+
+  useEffect(() => {
+    const header = headerRef.current;
+    if (!header) return;
+
+    const root = document.documentElement;
+    const updateOffset = () => {
+      root.style.setProperty("--header-height", `${header.offsetHeight}px`);
+    };
+    const observer = new ResizeObserver(updateOffset);
+    observer.observe(header);
+    updateOffset();
+    return () => {
+      observer.disconnect();
+      root.style.removeProperty("--header-height");
+    };
+  }, []);
 
   useEffect(() => {
     if (!ready) return;
@@ -41,7 +59,7 @@ export default function LandingFlow() {
       <Aura />
       <CodeField active={ready} />
       <Cursor />
-      <header className={styles.header}>
+      <header ref={headerRef} className={styles.header}>
         {ready && (
           <nav className={styles.links} aria-label={navigation.label}>
             {sections.map((section) => (
@@ -97,6 +115,10 @@ export default function LandingFlow() {
             </nav>
             <p>© {new Date().getFullYear()} {site.name}</p>
           </div>
+          <p className={styles.charityNote}>
+            <span className="color-pulse" aria-hidden="true">♥</span>
+            {charityNote}
+          </p>
         </footer>
       )}
     </MotionConfig>

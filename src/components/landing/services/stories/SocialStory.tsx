@@ -17,15 +17,17 @@ const L2 = L1.flatMap((p, k) =>
   })),
 );
 const WAVE = A + 1.5;
+const RIPPLE_GAP = 0.4;
+const RIPPLE_DURATION = 1;
 
 export default function SocialStory({ play }: StoryProps) {
   return (
     <Stage>
       <FlowIn play={play} />
 
-      {[0, 0.4].map((d) => (
+      {[0, RIPPLE_GAP].map((d) => (
         <motion.circle key={d} cx={C} cy={C} r={110} fill="none" stroke="currentColor"
-          {...anim(play, { scale: 0.08, opacity: 0 }, { scale: [0.08, 1], opacity: [0.6, 0] }, WAVE + d, 1)} />
+          {...anim(play, { scale: 0.08, opacity: 0 }, { scale: [0.08, 1], opacity: [0.6, 0] }, WAVE + d, RIPPLE_DURATION)} />
       ))}
 
       {L1.map((p, k) => (
@@ -54,7 +56,7 @@ export default function SocialStory({ play }: StoryProps) {
         </g>
       ))}
 
-      <Bit play={play} steps={[{ at: WAVE - 0.1, s: 1 }, { at: WAVE, s: 1.6 }, { at: WAVE + 0.25, s: 1 }]} />
+      <Bit play={play} pulseAfter={WAVE + RIPPLE_GAP + RIPPLE_DURATION} steps={[{ at: WAVE - 0.1, s: 1 }, { at: WAVE, s: 1.6 }, { at: WAVE + 0.25, s: 1 }]} />
     </Stage>
   );
 }

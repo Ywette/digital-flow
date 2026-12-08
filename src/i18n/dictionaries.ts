@@ -21,6 +21,7 @@ export type Dictionary = {
   process: { label: string; title: string; text: string; stages: { title: string; text: string }[] };
   about: { label: string; title: string; paragraphs: string[]; principles: string[] };
   footerTagline: string;
+  charityNote: string;
   closing: { title: string; text: string; cta: string; note: string };
   languageLabel: string;
   theme: { toDark: string; toLight: string };
@@ -156,6 +157,7 @@ export const dictionaries: Record<Locale, Dictionary> = {
       note: "Tell us what you need. We'll take it from there.",
     },
     footerTagline: "Digital solutions. Designed to flow.",
+    charityNote: "A part of every project goes to charity.",
     languageLabel: "Language",
     theme: { toDark: "Switch to dark mode", toLight: "Switch to light mode" },
   },
@@ -217,7 +219,7 @@ export const dictionaries: Record<Locale, Dictionary> = {
         story: "No otrās lapas uz #1",
       },
       ads: {
-        title: "Maksātā reklāma",
+        title: "Maksas reklāma",
         description: "Sasniedziet īsto auditoriju ar mērķētām reklāmas kampaņām, kuru rezultātus var izmērīt. Apvienojam stratēģiju, radošu saturu un rezultātu analīzi, lai efektīvāk izmantotu reklāmas budžetu.",
         deliverables: [
           "Google Ads kampaņas",
@@ -289,6 +291,7 @@ export const dictionaries: Record<Locale, Dictionary> = {
       note: "Pastāstiet, kas jums nepieciešams. Mēs parūpēsimies par nākamajiem soļiem.",
     },
     footerTagline: "Digitāli risinājumi raitākam darbam.",
+    charityNote: "Daļa no katra projekta ienākumiem tiek ziedota labdarībai.",
     languageLabel: "Valoda",
     theme: { toDark: "Pārslēgt uz tumšo režīmu", toLight: "Pārslēgt uz gaišo režīmu" },
   },
@@ -422,6 +425,7 @@ export const dictionaries: Record<Locale, Dictionary> = {
       note: "Расскажите, что вам нужно. Мы возьмём на себя следующие шаги.",
     },
     footerTagline: "Цифровые решения для слаженной работы.",
+    charityNote: "Часть дохода от каждого проекта идёт на благотворительность.",
     languageLabel: "Язык",
     theme: { toDark: "Включить тёмную тему", toLight: "Включить светлую тему" },
   },
