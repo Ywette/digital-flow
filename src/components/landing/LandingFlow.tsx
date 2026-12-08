@@ -18,16 +18,34 @@ import { site } from "@/content/site";
 import styles from "./landing.module.css";
 
 const sections = ["home", "services", "about", "contact"] as const;
+const noticeKey = "df-launch-notice-dismissed";
 
 /**
- * 1. intro  – the screen condenses into one bit, which unspools into the title
- * 2. ready  – the hero eases up, the interactive code field wakes, services
- *             tell their stories as they scroll into view, then the closing.
+ * The homepage renders immediately. Intro completion hands off the hero bit
+ * to the scroll rail and enables the ambient field and launch notice.
  */
 export default function LandingFlow() {
   const [ready, setReady] = useState(false);
+  const [noticeVisible, setNoticeVisible] = useState(false);
   const headerRef = useRef<HTMLElement>(null);
-  const { navigation, hero, footerTagline, charityNote } = useLocale().t;
+  const { navigation, hero, footerTagline, charityNote, launchNotice } = useLocale().t;
+
+  useEffect(() => {
+    try {
+      setNoticeVisible(sessionStorage.getItem(noticeKey) !== "true");
+    } catch {
+      setNoticeVisible(true);
+    }
+  }, []);
+
+  const dismissNotice = () => {
+    setNoticeVisible(false);
+    try {
+      sessionStorage.setItem(noticeKey, "true");
+    } catch {
+      // The notice can still be dismissed when browser storage is unavailable.
+    }
+  };
 
   useEffect(() => {
     const header = headerRef.current;
@@ -52,13 +70,11 @@ export default function LandingFlow() {
       <CodeField active={ready} />
       <Cursor />
       <header ref={headerRef} className={styles.header}>
-        {ready && (
-          <nav className={styles.links} aria-label={navigation.label}>
-            {sections.map((section) => (
-              <a key={section} href={`#${section}`}>{navigation[section]}</a>
-            ))}
-          </nav>
-        )}
+        <nav className={styles.links} aria-label={navigation.label}>
+          {sections.map((section) => (
+            <a key={section} href={`#${section}`}>{navigation[section]}</a>
+          ))}
+        </nav>
         <LanguageSwitcher />
       </header>
       <SmoothScroll />
@@ -66,14 +82,13 @@ export default function LandingFlow() {
         <motion.section
           id="home"
           tabIndex={-1}
-          data-ready={ready}
           className={styles.hero}
           initial={false}
           animate={{ minHeight: ready ? "82vh" : "100vh" }}
           transition={{ duration: 0.9, ease }}
         >
           <IntroAnimation onComplete={() => setReady(true)}>
-            <div className={styles.heroCopy} hidden={!ready}>
+            <div className={styles.heroCopy}>
               <h1>{hero.title}</h1>
               <p>{hero.text}</p>
               <div className={styles.heroActions}>
@@ -84,33 +99,37 @@ export default function LandingFlow() {
           </IntroAnimation>
         </motion.section>
 
-        {ready && (
-          <>
-            <ServicesSection />
-            <AgencySections />
-            <Closing />
-            <ScrollBit />
-          </>
-        )}
+        <ServicesSection />
+        <AgencySections />
+        <Closing />
+        {ready && <ScrollBit />}
       </main>
-      {ready && (
-        <footer className={styles.footer}>
-          <div className={styles.footerInner}>
-            <div>
-              <strong>© {new Date().getFullYear()} {site.name}</strong>
-              <p>{footerTagline}</p>
-            </div>
-            <nav className={styles.links} aria-label={navigation.footerLabel}>
-              {sections.slice(1).map((section) => (
-                <a key={section} href={`#${section}`}>{navigation[section]}</a>
-              ))}
-            </nav>
-            <p className={styles.charityNote}>
-              <span className="color-pulse" aria-hidden="true">♥</span>
-              {charityNote}
-            </p>
+      <footer className={styles.footer}>
+        <div className={styles.footerInner}>
+          <div>
+            <strong>© {new Date().getFullYear()} {site.name}</strong>
+            <p>{footerTagline}</p>
           </div>
-        </footer>
+          <nav className={styles.links} aria-label={navigation.footerLabel}>
+            {sections.slice(1).map((section) => (
+              <a key={section} href={`#${section}`}>{navigation[section]}</a>
+            ))}
+          </nav>
+          <p className={styles.charityNote}>
+            <span className="color-pulse" aria-hidden="true">♥</span>
+            {charityNote}
+          </p>
+        </div>
+      </footer>
+      {ready && noticeVisible && (
+        <aside className={styles.launchNotice} aria-labelledby="launch-notice-title">
+          <h2 id="launch-notice-title">{launchNotice.title}</h2>
+          <p>{launchNotice.text}</p>
+          <div className={styles.noticeActions}>
+            <a className={styles.heroPrimary} href="#contact" onClick={dismissNotice}>{hero.secondary}</a>
+            <button type="button" onClick={dismissNotice}>{launchNotice.dismiss}</button>
+          </div>
+        </aside>
       )}
     </MotionConfig>
   );

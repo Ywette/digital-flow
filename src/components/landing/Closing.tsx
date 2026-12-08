@@ -10,8 +10,8 @@ export default function Closing() {
   const { closing } = useLocale().t;
   const { email } = site;
   const up = (d: number) => ({
-    initial: { opacity: 0, y: 30 },
-    whileInView: { opacity: 1, y: 0 },
+    initial: { y: 30 },
+    whileInView: { y: 0 },
     viewport: { once: true, amount: 0.4 },
     transition: { duration: 0.8, delay: d, ease: easeOut },
   });

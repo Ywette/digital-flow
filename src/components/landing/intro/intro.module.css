@@ -5,6 +5,16 @@
   text-align: center;
 }
 
+.visual { display: contents; }
+:global(html[data-intro]) .visual {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+
 .canvas {
   position: fixed;
   inset: 0;
@@ -20,8 +30,8 @@
   font-size: clamp(3rem, 11vw, 9rem);
   line-height: 1.1;
   white-space: nowrap;
-  opacity: 0;
 }
+:global(html[data-intro]) .title:not(.revealed) { opacity: 0; }
 
 /* dark: the hollow STCaiyun letters filled with the aura gradient */
 :global([data-theme="dark"]) .word {
@@ -46,15 +56,19 @@
 
 .tagline {
   margin-top: 1.25rem;
+}
+:global(html[data-intro]) .tagline:not(.revealed) {
   opacity: 0;
   transform: translateY(6px);
+}
+.tagline.revealed {
   transition: opacity 0.8s 0.3s, transform 0.8s 0.3s;
 }
-.tagline.revealed { opacity: 1; transform: none; }
 
 /* the bit – lands here at the end of the intro, then becomes the scroll cue */
 .bit {
   display: block;
+  order: 1;
   width: 10px;
   height: 10px;
   margin-top: 3.5rem;

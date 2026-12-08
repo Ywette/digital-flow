@@ -52,7 +52,10 @@
 /* Keep the existing flying glyphs within the page's horizontal scroll area. */
 html {
   overflow-x: clip;
-  scroll-padding-block-start: var(--header-height, 0px);
+  scroll-padding-block-start: var(--header-height, 76px);
+}
+@media (max-width: 720px) {
+  html { scroll-padding-block-start: var(--header-height, 112px); }
 }
 [id][tabindex="-1"] { scroll-margin-block-start: 36px; }
 :is(a, button):focus-visible {
@@ -91,7 +94,8 @@ a { color: inherit; }
 
 /* custom cursor replaces the system one on mouse devices */
 @media (pointer: fine) {
-  html, body, a, button { cursor: none; }
+  html[data-custom-cursor],
+  html[data-custom-cursor] :is(body, a, button) { cursor: none; }
 }
 
 .mono {

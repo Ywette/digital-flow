@@ -20,6 +20,7 @@ export default function Cursor() {
     let raf = 0;
 
     const onMove = (e: PointerEvent) => {
+      if (pos.x === -100) document.documentElement.setAttribute("data-custom-cursor", "");
       pos.x = e.clientX;
       pos.y = e.clientY;
       const hit = (e.target as Element | null)?.closest?.("a, button, [data-cursor]");
@@ -52,6 +53,7 @@ export default function Cursor() {
       window.removeEventListener("pointermove", onMove);
       window.removeEventListener("pointerdown", onDown);
       window.removeEventListener("pointerup", onUp);
+      document.documentElement.removeAttribute("data-custom-cursor");
     };
   }, []);
 

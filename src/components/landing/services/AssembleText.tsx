@@ -94,6 +94,9 @@ export default function AssembleText({
     // text is a dependency so a language switch mid-flight jumps to the end
   }, [play, text, delay, stagger, duration, spread]);
 
+  // Keep the readable text in the server HTML and after the animation.
+  if (!play || phase === "done") return <Tag className={className}>{text}</Tag>;
+
   // words stay unbreakable so the line only wraps between words
   let n = 0;
   const words = text.split(" ");

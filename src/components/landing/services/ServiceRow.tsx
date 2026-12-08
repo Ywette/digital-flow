@@ -44,8 +44,8 @@ export default function ServiceRow({ id, index }: { id: StoryId; index: number }
       <div className={styles.text}>
         <motion.span
           className="mono"
-          initial={{ opacity: 0, y: 12 }}
-          animate={inView ? { opacity: 1, y: 0 } : undefined}
+          initial={{ y: 12 }}
+          animate={inView ? { y: 0 } : undefined}
           transition={{ duration: 0.6, ease: easeOut }}
         >
           {String(index + 1).padStart(2, "0")}

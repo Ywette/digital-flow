@@ -22,8 +22,10 @@ const LEN = cum[cum.length - 1];
 const LOOP_TIMES = cum.map((d) => d / LEN);
 
 const L0 = A + 1.0; // manual lap starts
-const LAP = 2.0;
+const LAP = 4;
 const L1 = L0 + LAP; // automation takes over
+const AUTOMATION_START = L1 + 0.6;
+const AUTOMATED_LAP = 15;
 
 // stations: right, bottom, left, top – with the time the bit passes them
 const STATIONS: [number, number, number][] = [
@@ -39,7 +41,7 @@ export default function AutomationStory({ play }: StoryProps) {
 
   useEffect(() => {
     if (!play) return;
-    const c = animate(count, 9999, { delay: L1 + 0.3, duration: 400, ease: "linear" });
+    const c = animate(count, 9999, { delay: AUTOMATION_START, duration: 2400, ease: "linear" });
     return () => c.stop();
   }, [play, count]);
 
@@ -66,22 +68,26 @@ export default function AutomationStory({ play }: StoryProps) {
       ))}
 
       {/* automated bits – they never stop */}
-      {[0, 1, 2].map((i) => (
-        <motion.g key={i}
-          initial={{ x: C, y: Y0, opacity: 0 }}
-          animate={play ? { x: LOOP.map((p) => p[0]), y: LOOP.map((p) => p[1]), opacity: 1 } : undefined}
-          transition={{
-            x: { delay: L1 + 0.3 + i * 0.6, duration: 1.8, times: LOOP_TIMES, ease: "linear", repeat: Infinity },
-            y: { delay: L1 + 0.3 + i * 0.6, duration: 1.8, times: LOOP_TIMES, ease: "linear", repeat: Infinity },
-            opacity: { delay: L1 + 0.3 + i * 0.6, duration: 0.1 },
-          }}
-        >
-          <rect x={-4} y={-4} width={8} height={8} fill="currentColor" />
-        </motion.g>
-      ))}
+      {[0, 1, 2].map((i) => {
+        const delay = AUTOMATION_START + (i * AUTOMATED_LAP) / 3;
+        const lap = { delay, duration: AUTOMATED_LAP, times: LOOP_TIMES, ease: "linear" as const, repeat: Infinity };
+        return (
+          <motion.g key={i}
+            initial={{ x: C, y: Y0, opacity: 0 }}
+            animate={play ? { x: LOOP.map((p) => p[0]), y: LOOP.map((p) => p[1]), opacity: 1 } : undefined}
+            transition={{
+              x: lap,
+              y: lap,
+              opacity: { delay, duration: 0.35 },
+            }}
+          >
+            <rect x={-4} y={-4} width={8} height={8} fill="currentColor" />
+          </motion.g>
+        );
+      })}
 
       <motion.text x={C} y={C + 24} textAnchor="middle" className="mono" fill="currentColor"
-        {...anim(play, { opacity: 0 }, { opacity: 1 }, L1 + 0.3, 0.4)}>
+        {...anim(play, { opacity: 0 }, { opacity: 1 }, AUTOMATION_START, 0.6)}>
         {label}
       </motion.text>
 
@@ -91,7 +97,7 @@ export default function AutomationStory({ play }: StoryProps) {
         steps={[
           { at: A + 0.9, x: C, y: Y0 },
           ...LOOP.slice(1).map(([x, y], i) => ({ at: L0 + LAP * LOOP_TIMES[i + 1], x, y })),
-          { at: L1 + 0.35, x: C, y: C - 6 },
+          { at: L1 + 0.75, x: C, y: C - 6 },
         ]}
       />
     </Stage>

@@ -21,6 +21,7 @@ export type Dictionary = {
   process: { label: string; title: string; text: string; stages: { title: string; text: string }[] };
   about: { label: string; title: string; paragraphs: string[]; principles: string[] };
   footerTagline: string;
+  launchNotice: { title: string; text: string; dismiss: string };
   charityNote: string;
   closing: { title: string; text: string; cta: string; reserveCall: string; note: string };
   languageLabel: string;
@@ -158,6 +159,11 @@ export const dictionaries: Record<Locale, Dictionary> = {
       note: "Tell us what you need. We'll take it from there.",
     },
     footerTagline: "Digital solutions. Designed to flow.",
+    launchNotice: {
+      title: "We’re already open for conversations.",
+      text: "Our website is still taking shape. Project conversations are already underway, and if you have something in mind, we’d love to hear about it.",
+      dismiss: "Dismiss",
+    },
     charityNote: "A part of every project goes to charity.",
     languageLabel: "Language",
     theme: { toDark: "Switch to dark mode", toLight: "Switch to light mode" },
@@ -281,6 +287,11 @@ export const dictionaries: Record<Locale, Dictionary> = {
       note: "Pastāstiet, kas jums nepieciešams. Mēs parūpēsimies par nākamajiem soļiem.",
     },
     footerTagline: "Digitāli risinājumi raitākam darbam.",
+    launchNotice: {
+      title: "Jau tagad varam aprunāties.",
+      text: "Mājaslapa vēl top, bet sarunas par jauniem projektiem jau rit. Ja Jums ir padomā kāda ideja, labprāt par to uzzināsim.",
+      dismiss: "Aizvērt",
+    },
     charityNote: "Daļa no katra projekta ienākumiem tiek ziedota labdarībai.",
     languageLabel: "Valoda",
     theme: { toDark: "Pārslēgt uz tumšo režīmu", toLight: "Pārslēgt uz gaišo režīmu" },
@@ -416,6 +427,11 @@ export const dictionaries: Record<Locale, Dictionary> = {
       note: "Расскажите, что вам нужно. Мы возьмём на себя следующие шаги.",
     },
     footerTagline: "Цифровые решения для слаженной работы.",
+    launchNotice: {
+      title: "Мы уже открыты к общению.",
+      text: "Мы ещё работаем над сайтом, а обсуждения новых проектов уже идут. Если у вас есть идея, будем рады её обсудить.",
+      dismiss: "Закрыть",
+    },
     charityNote: "Часть дохода от каждого проекта идёт на благотворительность.",
     languageLabel: "Язык",
     theme: { toDark: "Включить тёмную тему", toLight: "Включить светлую тему" },
