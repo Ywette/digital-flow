@@ -1,0 +1,35 @@
+.word {
+  display: inline-block;
+  white-space: pre; /* keeps the trailing space inside the word */
+}
+
+.ch {
+  position: relative;
+  display: inline-block;
+  will-change: transform, opacity;
+}
+
+/* before the row is in view: hidden */
+.wait .ch {
+  opacity: 0;
+}
+
+/* while scrambling: hide the real letter, show the flying glyph on top */
+.run .ch[data-g]:not([data-g=""]) {
+  color: transparent;
+}
+.run .ch[data-g]:not([data-g=""])::after {
+  content: attr(data-g);
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 0.8em;
+  font-weight: 400;
+  color: var(--glyph, currentColor);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wait .ch { opacity: 1; }
+}

@@ -40,14 +40,12 @@
 
 /* ---------- language switcher ---------- */
 .lang {
-  position: fixed;
-  top: 20px;
-  right: 24px;
-  z-index: 50;
   display: flex;
   gap: 2px;
 }
 .lang button {
+  min-width: 44px;
+  min-height: 44px;
   font: inherit;
   letter-spacing: inherit;
   text-transform: inherit;

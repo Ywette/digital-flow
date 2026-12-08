@@ -17,21 +17,21 @@ export default function Closing() {
   });
 
   return (
-    <section className={styles.closing}>
-      <motion.h2 {...up(0)}>{closing.title}</motion.h2>
+    <section id="contact" tabIndex={-1} className={styles.closing} aria-labelledby="contact-title">
+      <motion.h2 id="contact-title" {...up(0)}>{closing.title}</motion.h2>
       <motion.p {...up(0.1)}>{closing.text}</motion.p>
       <motion.div {...up(0.2)}>
-        <a className={styles.cta} href={`mailto:${email}`}>
-          {closing.cta} <span aria-hidden>→</span>
-        </a>
-        <a className={`mono ${styles.email}`} href={`mailto:${email}`}>
-          {email}
-        </a>
+        {email ? (
+          <a className={styles.cta} href={`mailto:${email}`}>
+            {closing.cta} <span aria-hidden>→</span>
+          </a>
+        ) : (
+          <button type="button" className={styles.cta} disabled>
+            {closing.cta} <span aria-hidden>→</span>
+          </button>
+        )}
+        <p className={styles.contactNote}>{closing.note}</p>
       </motion.div>
-      <footer className={`mono ${styles.footer}`}>
-        <span>© {new Date().getFullYear()} {site.name}</span>
-        <span>{closing.note}</span>
-      </footer>
     </section>
   );
 }

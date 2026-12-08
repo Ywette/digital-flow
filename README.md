@@ -44,3 +44,9 @@ Chinese font (~3 MB) and STCaiyun is a commercial SinoType font.
 3. In `src/app/globals.css`, put `url("/fonts/stcaiyun.woff2") format("woff2")`
    first in the `@font-face` `src` list and remove the onlinewebfonts URLs
    (and the `preconnect` in `src/app/layout.tsx`).
+
+## TODOS
+
+## Call to action
+- [ ] connect with calendar to reserve a call
+- [ ] Awrite email

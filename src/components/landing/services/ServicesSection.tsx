@@ -14,14 +14,14 @@ export default function ServicesSection() {
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start 60%", "end 60%"] });
 
   return (
-    <section ref={ref} className={styles.services} aria-labelledby="services-title">
+    <section id="services" tabIndex={-1} ref={ref} className={styles.services} aria-labelledby="services-title">
       {/* the bit itself is drawn by <ScrollBit />, riding the head of this rail */}
       <div id="flow-rail" className={styles.rail} aria-hidden>
         <motion.div className={styles.railFill} style={{ scaleY: scrollYProgress }} />
       </div>
 
       <header className={styles.head}>
-        <h2 id="services-title" className="mono">{t.servicesLabel}</h2>
+        <h2 id="services-title">{t.navigation.services}</h2>
         <span className="mono">({String(services.length).padStart(2, "0")})</span>
       </header>
 

@@ -1,22 +1,22 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { type ReactNode, useEffect, useRef, useState } from "react";
 import { site } from "@/content/site";
 import { useLocale } from "@/i18n/LocaleProvider";
 import { createIntroEngine, type IntroEngine } from "./engine";
 import { sampleBox, sampleText } from "./shapes";
 import styles from "./intro.module.css";
 
-type Props = { onComplete: () => void };
+type Props = { onComplete: () => void; children: ReactNode };
 
 const FONT_TIMEOUT = 4000; // don't hold the intro hostage to a slow font
 
 /**
  * Dust + circuit traces condense into one "bit" → the bit unspools into the
  * wordmark → glitch lock-in. Click / any key skips.
- * The real <h1> is in the DOM the whole time (SEO + a11y).
+ * The wordmark text stays in the DOM throughout the intro.
  */
-export default function IntroAnimation({ onComplete }: Props) {
+export default function IntroAnimation({ onComplete, children }: Props) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const wordRef = useRef<HTMLSpanElement>(null);
   const baselineRef = useRef<HTMLSpanElement>(null);
@@ -71,13 +71,14 @@ export default function IntroAnimation({ onComplete }: Props) {
   return (
     <div className={styles.intro}>
       <canvas ref={canvasRef} className={styles.canvas} aria-hidden />
-      <h1 className={styles.title + r}>
+      <div className={styles.title + r}>
         <span ref={wordRef} className={styles.word}>
           {site.name}
           <span ref={baselineRef} className={styles.baseline} />
         </span>
-      </h1>
+      </div>
       <p className={`mono ${styles.tagline}${r}`}>{t.tagline}</p>
+      {children}
       <span ref={bitRef} id="hero-bit" className={styles.bit + r} aria-hidden />
     </div>
   );

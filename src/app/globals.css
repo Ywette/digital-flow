@@ -32,6 +32,8 @@
   --white: #fff;
   --line: #000;
   --max-width: 1120px;
+  --rail-gutter: 56px;
+  --secondary: color-mix(in srgb, var(--black) 73%, var(--white));
   --font-title: "DF Capital F", "STCaiyun", var(--font-body), sans-serif;
 }
 
@@ -46,6 +48,14 @@
 }
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
+
+/* Keep the existing flying glyphs within the page's horizontal scroll area. */
+html { overflow-x: clip; }
+[id][tabindex="-1"] { scroll-margin-block-start: 20px; }
+:is(a, button):focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
 
 html, body {
   background: var(--white);

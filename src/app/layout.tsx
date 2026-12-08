@@ -9,7 +9,7 @@ const body = Inter({ subsets: ["latin", "latin-ext", "cyrillic"], variable: "--f
 const mono = JetBrains_Mono({ subsets: ["latin", "latin-ext", "cyrillic"], variable: "--font-mono" });
 
 export const metadata: Metadata = {
-  title: `${site.name} — Web development & digital marketing`,
+  title: `${site.name} — Web Development, Digital Marketing & Workflow Automation`,
   description: site.description,
 };
 
