@@ -29,6 +29,15 @@
   gap: 0 24px;
 }
 
+.header::after {
+  content: "";
+  position: absolute;
+  inset: 100% 0 auto;
+  height: 20px;
+  background: linear-gradient(to bottom, var(--white), transparent);
+  pointer-events: none;
+}
+
 .header .links { margin-inline-end: auto; }
 .header .links a { white-space: nowrap; }
 .links {
