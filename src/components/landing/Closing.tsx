@@ -31,7 +31,7 @@ export default function Closing() {
               {closing.cta} <span aria-hidden>→</span>
             </button>
           )}
-          <button type="button" className={styles.cta} disabled>
+          <button type="button" className={`${styles.cta} ${styles.reserveCall}`} disabled>
             {closing.reserveCall}
           </button>
         </div>

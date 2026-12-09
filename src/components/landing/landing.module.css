@@ -191,17 +191,22 @@
   display: inline-flex;
   gap: 12px;
   padding: 18px 34px;
-  background: var(--black);
-  color: var(--white);
-  border: 1px solid var(--black);
+  background: linear-gradient(110deg, #5b21b6, #a21caf);
+  color: #fff;
+  border: 1px solid #6b21a8;
   text-decoration: none;
   font: inherit;
   font-weight: 500;
-  transition: background 0.25s, color 0.25s;
+  transition: box-shadow 0.25s;
 }
-.cta:hover {
-  background: var(--white);
-  color: var(--black);
+.cta:not(:disabled):hover,
+.cta:focus-visible {
+  box-shadow: 0 0 24px rgba(167, 139, 250, 0.5);
+}
+.cta.reserveCall {
+  background: #e0f2fe;
+  color: #075985;
+  border-color: #7dd3fc;
 }
 
 /* ---------- dark ---------- */
@@ -215,21 +220,11 @@
   background: linear-gradient(90deg, #a78bfa, #e879f9);
   border-color: transparent;
   color: #0b0714;
-  box-shadow: 0 0 32px rgba(232, 121, 249, 0.35);
-  transition: box-shadow 0.3s, transform 0.3s;
 }
-:global([data-theme="dark"]) .cta:hover {
-  box-shadow: 0 0 48px rgba(232, 121, 249, 0.6);
-  transform: translateY(-2px);
-}
-
-.cta:disabled,
-:global([data-theme="dark"]) .cta:disabled {
-  background: var(--white);
-  color: var(--secondary);
-  border-color: var(--line);
-  box-shadow: none;
-  transform: none;
+:global([data-theme="dark"]) .cta.reserveCall {
+  background: #0c3045;
+  color: #bae6fd;
+  border-color: #38bdf8;
 }
 .contactActions {
   display: flex;
