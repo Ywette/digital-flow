@@ -2,6 +2,9 @@
   position: relative;
   padding-left: var(--rail-gutter);
 }
+:global([data-theme="light"]) .services {
+  margin-block-end: clamp(24px, 4vw, 48px);
+}
 
 .rail {
   position: absolute;
@@ -104,6 +107,14 @@
 .row[data-story="social"], .canvas[data-story="social"] { --accent-light: #7c3aed; --accent-dark: #c4b5fd; }
 .row[data-story="brand"], .canvas[data-story="brand"] { --accent-light: #c026d3; --accent-dark: #f0abfc; }
 
+:global([data-theme="light"]) .row {
+  --story-glow: color-mix(in srgb, var(--accent-light) 14%, transparent);
+  background: radial-gradient(ellipse 32% 60% at 80% 50%, var(--story-glow), transparent);
+}
+:global([data-theme="light"]) .row .canvas {
+  background: transparent;
+}
+
 /* flying symbols of the assembling title use the row's colour */
 .row { --glyph: var(--accent-light); }
 :global([data-theme="dark"]) .row { --glyph: var(--accent-dark); }
@@ -132,6 +143,18 @@
   .rail { left: 4px; }
   .row { grid-template-columns: minmax(0, 1fr); gap: 24px; padding: clamp(24px, 5.5vh, 48px) 0; }
   .canvas { max-width: 340px; }
+  :global([data-theme="light"]) .row {
+    background: radial-gradient(
+      ellipse 100% 58% at 90% 60%,
+      var(--story-glow),
+      transparent
+    );
+  }
+  :global([data-theme="light"]) .row .text > span {
+    display: inline-block;
+    padding-block-start: 8px;
+    border-block-start: 2px solid var(--accent-light);
+  }
 }
 @media (prefers-reduced-motion: reduce) {
   .text > span { opacity: 1 !important; transform: none !important; }

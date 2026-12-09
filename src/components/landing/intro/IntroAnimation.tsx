@@ -54,7 +54,7 @@ export default function IntroAnimation({ onComplete, children }: Props) {
       const word = wordRef.current!;
       const cs = getComputedStyle(word);
       await Promise.race([
-        document.fonts.load(`${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`, "Digital Flow").catch(() => {}),
+        document.fonts.load(`${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`, site.name).catch(() => {}),
         new Promise((r) => setTimeout(r, FONT_TIMEOUT)),
       ]);
       if (cancelled || !canvasRef.current) return;

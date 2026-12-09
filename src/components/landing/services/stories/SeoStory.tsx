@@ -2,7 +2,7 @@
 
 import { motion } from "motion/react";
 import { ease } from "@/lib/motion";
-import { ARRIVE as A, Bit, FlowIn, Stage, anim, type StoryProps } from "./common";
+import { ARRIVE as A, Bit, StoryEntrance, Stage, anim, type StoryProps } from "./common";
 
 /** From page two to #1: the bit enters at the bottom of the results and climbs. */
 const C0 = A + 1.0; // climb starts
@@ -17,7 +17,7 @@ export default function SeoStory({ play }: StoryProps) {
 
   return (
     <Stage>
-      <FlowIn play={play} />
+      <StoryEntrance play={play} />
 
       {[60, 90, 120, 150].map((y0, i) => (
         <motion.g

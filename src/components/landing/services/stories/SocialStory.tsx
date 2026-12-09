@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "motion/react";
-import { ARRIVE as A, C, Bit, FlowIn, Stage, anim, type StoryProps } from "./common";
+import { ARRIVE as A, C, Bit, StoryEntrance, Stage, anim, type StoryProps } from "./common";
 
 /** One post, endless reach: the bit shares, the network grows, the wave spreads. */
 const rad = (d: number) => (d * Math.PI) / 180;
@@ -23,7 +23,7 @@ const RIPPLE_DURATION = 1;
 export default function SocialStory({ play }: StoryProps) {
   return (
     <Stage>
-      <FlowIn play={play} />
+      <StoryEntrance play={play} />
 
       {[0, RIPPLE_GAP].map((d) => (
         <motion.circle key={d} cx={C} cy={C} r={110} fill="none" stroke="currentColor"

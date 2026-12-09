@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "motion/react";
-import { ARRIVE as A, C, Bit, FlowIn, Stage, anim, type StoryProps } from "./common";
+import { ARRIVE as A, C, Bit, StoryEntrance, Stage, anim, type StoryProps } from "./common";
 
 /** Chaos becomes identity: loose shapes align on a grid into one strong mark. */
 const ALIGN = A + 0.9;
@@ -17,7 +17,7 @@ export default function BrandStory({ play }: StoryProps) {
 
   return (
     <Stage>
-      <FlowIn play={play} />
+      <StoryEntrance play={play} />
 
       <motion.path d="M10 120 H230" stroke="currentColor" strokeDasharray="2 4" {...guide(GUIDES)} />
       <motion.path d="M120 10 V230" stroke="currentColor" strokeDasharray="2 4" {...guide(GUIDES + 0.1)} />

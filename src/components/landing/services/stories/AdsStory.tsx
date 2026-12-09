@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "motion/react";
-import { ARRIVE as A, Bit, FlowIn, Stage, anim, type StoryProps } from "./common";
+import { ARRIVE as A, Bit, StoryEntrance, Stage, anim, type StoryProps } from "./common";
 
 /** Lock on to the right people: a crosshair scans the crowd and converts. */
 const P = [60, 90, 120, 150, 180];
@@ -18,7 +18,7 @@ export default function AdsStory({ play }: StoryProps) {
 
   return (
     <Stage>
-      <FlowIn play={play} />
+      <StoryEntrance play={play} />
 
       {P.flatMap((x, i) =>
         P.map((y, j) => (

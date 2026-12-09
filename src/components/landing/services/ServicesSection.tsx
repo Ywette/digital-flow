@@ -7,7 +7,7 @@ import ServiceRow from "./ServiceRow";
 import { useLocale } from "@/i18n/LocaleProvider";
 import styles from "./services.module.css";
 
-/** Services list with a scroll-linked flow rail. */
+/** Services list with a scroll-linked rail. */
 export default function ServicesSection() {
   const ref = useRef<HTMLElement>(null);
   const { t } = useLocale();
@@ -16,7 +16,7 @@ export default function ServicesSection() {
   return (
     <section id="services" tabIndex={-1} ref={ref} className={styles.services} aria-labelledby="services-title">
       {/* the bit itself is drawn by <ScrollBit />, riding the head of this rail */}
-      <div id="flow-rail" className={styles.rail} aria-hidden>
+      <div id="services-rail" className={styles.rail} aria-hidden>
         <motion.div className={styles.railFill} style={{ scaleY: scrollYProgress }} />
       </div>
 

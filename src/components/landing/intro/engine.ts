@@ -8,7 +8,7 @@ import { auraAt, isDark } from "@/lib/theme";
  *  0.5  dust is pulled into the centre – everything condenses into one chip
  *  1.1  "the bit" (black square) appears in the chip
  *  2.25 the bit pulses twice; signals run back out along the traces
- *  3.0  the bit unspools into thousands of particles that flow into the title
+ *  3.0  the bit unspools into thousands of particles that form the title
  *  4.6  the title locks in with a slice glitch, the real DOM text takes over
  */
 export const T = {

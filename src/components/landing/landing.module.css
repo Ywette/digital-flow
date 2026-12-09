@@ -129,6 +129,17 @@
   padding: clamp(44px, 7vw, 76px) 0;
   margin-inline-start: var(--rail-gutter);
 }
+:global([data-theme="light"]) .editorial {
+  padding-block-start: clamp(52px, 8vw, 96px);
+}
+:global([data-theme="light"]) .editorial::before {
+  content: "";
+  display: block;
+  inline-size: 40px;
+  block-size: 2px;
+  margin-block-end: 20px;
+  background: var(--black);
+}
 .editorial h2 {
   margin: 12px 0 16px;
   font-size: clamp(2rem, 4vw, 3rem);

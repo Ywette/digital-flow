@@ -11,7 +11,7 @@ import styles from "./interactive.module.css";
  *    Clicks send a thin square ripple.
  *  – Touch: every tap launches a "snake" – a one-cell-wide line of glyphs that
  *    crosses the screen in a new direction each time, wiggling as it goes.
- *  – Now and then a data packet flows along a row by itself.
+ *  – Now and then a data packet travels along a row by itself.
  */
 const GAP = 26;
 const LENS = 52; // px radius around the mouse

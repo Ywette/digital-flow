@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "motion/react";
-import { ARRIVE as A, B, Bit, FlowIn, Stage, anim, type StoryProps } from "./common";
+import { ARRIVE as A, B, Bit, StoryEntrance, Stage, anim, type StoryProps } from "./common";
 
 /** One bit becomes a website: the bit unfolds into a browser, the layout snaps in. */
 export default function WebStory({ play }: StoryProps) {
@@ -10,7 +10,7 @@ export default function WebStory({ play }: StoryProps) {
   const block = (i: number) => anim(play, { opacity: 0, y: 8 }, { opacity: 1, y: 0 }, blockDelay(i), blockDuration);
   return (
     <Stage>
-      <FlowIn play={play} />
+      <StoryEntrance play={play} />
       <motion.rect
         x={30} y={50} width={180} height={140}
         fill="none" stroke="currentColor" strokeWidth={1.5} vectorEffect="non-scaling-stroke"

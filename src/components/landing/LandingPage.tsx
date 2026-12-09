@@ -24,7 +24,7 @@ const noticeKey = "df-launch-notice-dismissed";
  * The homepage renders immediately. Intro completion hands off the hero bit
  * to the scroll rail and enables the ambient field and launch notice.
  */
-export default function LandingFlow() {
+export default function LandingPage() {
   const [ready, setReady] = useState(false);
   const [noticeVisible, setNoticeVisible] = useState(false);
   const headerRef = useRef<HTMLElement>(null);

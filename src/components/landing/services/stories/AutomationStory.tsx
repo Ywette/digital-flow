@@ -2,10 +2,10 @@
 
 import { useEffect } from "react";
 import { animate, motion, useMotionValue, useTransform } from "motion/react";
-import { ARRIVE as A, C, Bit, FlowIn, Stage, anim, type StoryProps } from "./common";
+import { ARRIVE as A, C, Bit, StoryEntrance, Stage, anim, type StoryProps } from "./common";
 
 /**
- * Set it once, it runs forever: the bit walks one lap of a workflow loop by
+ * Set it once, it runs forever: the bit walks one lap of a process loop by
  * hand, ticking off each step – then automated bits take over and never stop.
  */
 const X0 = 50, X1 = 190, Y0 = 75, Y1 = 165;
@@ -47,7 +47,7 @@ export default function AutomationStory({ play }: StoryProps) {
 
   return (
     <Stage>
-      <FlowIn play={play} />
+      <StoryEntrance play={play} />
 
       <motion.path
         d={`M${C} ${Y0} H${X1} V${Y1} H${X0} V${Y0} Z`}

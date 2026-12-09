@@ -49,7 +49,6 @@ export default async function RootLayout({ children, params }: LocaleParams & { 
         <script dangerouslySetInnerHTML={{ __html: THEME_BOOT_SCRIPT }} />
         <script dangerouslySetInnerHTML={{ __html: INTRO_BOOT_SCRIPT }} />
         <link rel="preconnect" href="https://db.onlinewebfonts.com" crossOrigin="" />
-        <link rel="preload" href="/fonts/df-capital-f.woff2" as="font" type="font/woff2" crossOrigin="" />
       </head>
       <body>
         <LocaleProvider locale={language}>{children}</LocaleProvider>

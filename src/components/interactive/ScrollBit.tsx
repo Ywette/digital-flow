@@ -5,8 +5,8 @@ import styles from "./interactive.module.css";
 
 /**
  * One continuous bit: it starts as the dot under the hero title (bouncing),
- * and as you scroll it slides over to the flow rail and rides it down the page.
- * Anchors: #hero-bit (dot under the title) and #flow-rail (services rail).
+ * and as you scroll it slides over to the services rail and rides it down the page.
+ * Anchors: #hero-bit (dot under the title) and #services-rail (services rail).
  */
 const HANDOFF = 320; // px of scroll over which the dot travels hero → rail
 const HEAD = 0.6; // rail head sits at 60% of the viewport height
@@ -24,7 +24,7 @@ export default function ScrollBit() {
     let raf = 0;
 
     const frame = (now: number) => {
-      const rail = document.getElementById("flow-rail");
+      const rail = document.getElementById("services-rail");
       if (hero && rail) {
         const a = hero.getBoundingClientRect();
         const r = rail.getBoundingClientRect();

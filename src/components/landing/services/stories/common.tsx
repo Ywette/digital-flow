@@ -7,7 +7,7 @@ import { ease } from "@/lib/motion";
 /**
  * The shared language of every service story:
  *   – a 240×240 stage
- *   – the FLOW LINE that draws in from the left edge
+ *   – the entry line that draws in from the left edge
  *   – THE BIT riding its tip to the centre, where each story begins
  */
 export const SIZE = 240;
@@ -25,7 +25,7 @@ export function Stage({ children }: { children: React.ReactNode }) {
   );
 }
 
-export function FlowIn({ play }: StoryProps) {
+export function StoryEntrance({ play }: StoryProps) {
   return (
     <motion.path
       d={`M0 ${C} H${C}`}
@@ -44,7 +44,7 @@ export function FlowIn({ play }: StoryProps) {
 
 type Step = { at: number; x?: number; y?: number; s?: number; o?: number };
 
-/** The bit. Always enters along the flow line, then follows `steps` (absolute seconds). */
+/** The bit. Always enters along the entry line, then follows `steps` (absolute seconds). */
 export function Bit({ play, steps = [], pulseAfter = 0 }: StoryProps & { steps?: Step[]; pulseAfter?: number }) {
   const seq = [{ at: 0, x: 0, y: C, s: 1, o: 1 }];
   for (const st of [{ at: ARRIVE, x: C }, ...steps]) seq.push({ ...seq[seq.length - 1], ...st });

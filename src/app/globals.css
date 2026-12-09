@@ -1,21 +1,9 @@
 /*
  * STCaiyun – title font.
  * NOTE: the remote file is a full CJK font (~3 MB). Once you have a licence,
- * self-host a subset (only the glyphs of "Digital Flow") in /public/fonts and
+ * self-host a subset (only the glyphs of "Digital Melody") in /public/fonts and
  * put it first in `src` – it will be ~10 KB. See README.
  */
-/*
- * Custom capital "F" – STCaiyun's own capital F looks like a lowercase "f".
- * One-glyph font (784 bytes) used only for U+0046, in front of STCaiyun.
- * Rebuild with scripts/make-capital-f.py.
- */
-@font-face {
-  font-family: "DF Capital F";
-  src: url("/fonts/df-capital-f.woff2") format("woff2");
-  unicode-range: U+0046;
-  font-display: block;
-}
-
 @font-face {
   font-family: "STCaiyun";
   src:
@@ -34,7 +22,7 @@
   --max-width: 1120px;
   --rail-gutter: 56px;
   --secondary: color-mix(in srgb, var(--black) 73%, var(--white));
-  --font-title: "DF Capital F", "STCaiyun", var(--font-body), sans-serif;
+  --font-title: "STCaiyun", var(--font-body), sans-serif;
 }
 
 /* Dark: deep violet-black with aura colours */

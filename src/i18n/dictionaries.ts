@@ -35,8 +35,8 @@ export type Dictionary = {
 
 export const dictionaries: Record<Locale, Dictionary> = {
   en: {
-    tagline: "Web Development, Digital Marketing & Workflow Automation",
-    metaDescription: "Digital Flow builds websites and web apps, automates business workflows, and helps companies reach customers through SEO and digital marketing.",
+    tagline: "Web Development, Digital Marketing & Process Automation",
+    metaDescription: "Digital Melody builds websites and web apps, automates business processes, and helps companies reach customers through SEO and digital marketing.",
     navigation: {
       label: "Main navigation",
       footerLabel: "Footer navigation",
@@ -46,7 +46,7 @@ export const dictionaries: Record<Locale, Dictionary> = {
       contact: "Contact",
     },
     hero: {
-      title: "Making business flow better.",
+      title: "Helping businesses work better.",
       text: "We build websites, automate business processes and create digital solutions that help businesses operate smarter, grow faster and connect with their customers.",
       primary: "Explore our services",
       secondary: "Let's talk",
@@ -66,7 +66,7 @@ export const dictionaries: Record<Locale, Dictionary> = {
         story: "One bit becomes a website",
       },
       automation: {
-        title: "Workflow automation",
+        title: "Process automation",
         description: "Connect your systems, simplify repetitive tasks and reduce manual work. We develop intelligent automation solutions that help your business save time, minimise errors and operate more efficiently.",
         deliverables: [
           "Business process automation",
@@ -74,7 +74,7 @@ export const dictionaries: Record<Locale, Dictionary> = {
           "Automated customer communication",
           "Order and request management",
           "Custom calculators and internal tools",
-          "AI-powered workflows and assistants",
+          "AI-powered automations and assistants",
         ],
         story: "Set it once. It runs forever",
       },
@@ -143,7 +143,7 @@ export const dictionaries: Record<Locale, Dictionary> = {
       ],
     },
     about: {
-      label: "About Digital Flow",
+      label: "About Digital Melody",
       title: "Technology with purpose.",
       paragraphs: [
         "We bring together technology, design and strategy to make your business work smarter.",
@@ -158,13 +158,13 @@ export const dictionaries: Record<Locale, Dictionary> = {
       ],
     },
     closing: {
-      title: "Let's make it flow.",
-      text: "Have a project in mind, a process you want to improve or an idea you would like to explore? Let's discuss how Digital Flow can help.",
+      title: "Let's talk about your project.",
+      text: "Have a project in mind, a process you want to improve or an idea you would like to explore? Let's discuss how Digital Melody can help.",
       cta: "Start a project",
       reserveCall: "Reserve a call",
       note: "Tell us what you need. We'll take it from there.",
     },
-    footerTagline: "Digital solutions. Designed to flow.",
+    footerTagline: "Digital solutions for better ways of working.",
     launchNotice: {
       title: "We’re already open for conversations.",
       text: "Our website is still taking shape. Project conversations are already underway, and if you have something in mind, we’d love to hear about it.",
@@ -177,7 +177,7 @@ export const dictionaries: Record<Locale, Dictionary> = {
 
   lv: {
     tagline: "Tīmekļa izstrāde, digitālais mārketings un darbplūsmu automatizācija",
-    metaDescription: "Digital Flow izstrādā mājaslapas un tīmekļa lietotnes, automatizē biznesa procesus un palīdz uzņēmumiem sasniegt klientus ar SEO un digitālo mārketingu.",
+    metaDescription: "Digital Melody izstrādā mājaslapas un tīmekļa lietotnes, automatizē biznesa procesus un palīdz uzņēmumiem sasniegt klientus ar SEO un digitālo mārketingu.",
     navigation: {
       label: "Galvenā navigācija",
       footerLabel: "Kājenes navigācija",
@@ -272,7 +272,7 @@ export const dictionaries: Record<Locale, Dictionary> = {
       ],
     },
     about: {
-      label: "Par Digital Flow",
+      label: "Par Digital Melody",
       title: "Tehnoloģijas ar mērķi.",
       paragraphs: [
         "Apvienojam tehnoloģijas, dizainu un stratēģiju, lai palīdzētu Jūsu uzņēmumam strādāt efektīvāk.",
@@ -287,8 +287,8 @@ export const dictionaries: Record<Locale, Dictionary> = {
       ],
     },
     closing: {
-      title: "Lai straume plūst.",
-      text: "Vai jums ir padomā projekts, process, ko vēlaties uzlabot, vai ideja, ko vēlaties izpētīt? Apspriedīsim, kā Digital Flow var palīdzēt.",
+      title: "Parunāsim par jūsu projektu.",
+      text: "Vai jums ir padomā projekts, process, ko vēlaties uzlabot, vai ideja, ko vēlaties izpētīt? Apspriedīsim, kā Digital Melody var palīdzēt.",
       cta: "Sākt projektu",
       reserveCall: "Rezervēt zvanu",
       note: "Pastāstiet, kas jums nepieciešams. Mēs parūpēsimies par nākamajiem soļiem.",
@@ -306,7 +306,7 @@ export const dictionaries: Record<Locale, Dictionary> = {
 
   ru: {
     tagline: "Веб-разработка, цифровой маркетинг и автоматизация рабочих процессов",
-    metaDescription: "Digital Flow создаёт сайты и веб-приложения, автоматизирует бизнес-процессы и помогает компаниям привлекать клиентов с помощью SEO и цифрового маркетинга.",
+    metaDescription: "Digital Melody создаёт сайты и веб-приложения, автоматизирует бизнес-процессы и помогает компаниям привлекать клиентов с помощью SEO и цифрового маркетинга.",
     navigation: {
       label: "Основная навигация",
       footerLabel: "Навигация в подвале",
@@ -413,7 +413,7 @@ export const dictionaries: Record<Locale, Dictionary> = {
       ],
     },
     about: {
-      label: "О Digital Flow",
+      label: "О Digital Melody",
       title: "Технологии со смыслом.",
       paragraphs: [
         "Мы объединяем технологии, дизайн и стратегию, чтобы помочь вашему бизнесу работать эффективнее.",
@@ -428,8 +428,8 @@ export const dictionaries: Record<Locale, Dictionary> = {
       ],
     },
     closing: {
-      title: "Запустим поток.",
-      text: "Задумали проект, хотите улучшить процесс или изучить новую идею? Давайте обсудим, чем Digital Flow может помочь.",
+      title: "Обсудим ваш проект.",
+      text: "Задумали проект, хотите улучшить процесс или изучить новую идею? Давайте обсудим, чем Digital Melody может помочь.",
       cta: "Начать проект",
       reserveCall: "Забронировать звонок",
       note: "Расскажите, что вам нужно. Мы возьмём на себя следующие шаги.",
