@@ -18,6 +18,7 @@
   position: absolute;
   inset: 0;
   background: var(--black);
+  transform: scaleY(var(--services-progress, 0));
   transform-origin: top;
 }
 :global([data-theme="dark"]) .rail { background: rgba(237, 233, 254, 0.08); }
@@ -155,6 +156,22 @@
     padding-block-start: 8px;
     border-block-start: 2px solid var(--accent-light);
   }
+}
+@media (max-width: 720px) and (orientation: portrait) {
+  .row {
+    gap: 12px;
+    padding-block: clamp(16px, 3svh, 26px);
+  }
+  .text h3 { margin-block: 8px 10px; }
+  .deliverables { margin-top: 12px; }
+  .stage {
+    align-items: center;
+    gap: 6px;
+  }
+  .canvas {
+    max-width: clamp(128px, 27svh, 216px);
+  }
+  .stage figcaption { text-align: center; }
 }
 @media (prefers-reduced-motion: reduce) {
   .text > span { opacity: 1 !important; transform: none !important; }

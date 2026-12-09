@@ -9,7 +9,8 @@ import styles from "./interactive.module.css";
  * Anchors: #hero-bit (dot under the title) and #services-rail (services rail).
  */
 const HANDOFF = 320; // px of scroll over which the dot travels hero → rail
-const HEAD = 0.6; // rail head sits at 60% of the viewport height
+const RAIL_START = 0.2;
+const RAIL_END = 0.82;
 
 export default function ScrollBit() {
   const ref = useRef<HTMLDivElement>(null);
@@ -17,44 +18,48 @@ export default function ScrollBit() {
   useEffect(() => {
     const el = ref.current!;
     const hero = document.getElementById("hero-bit");
+    const rail = document.getElementById("services-rail");
+    if (!hero || !rail) return;
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (hero) hero.style.visibility = "hidden"; // this element takes its place
+    hero.style.visibility = "hidden";
 
-    const pos = { x: -100, y: -100, init: false };
     let raf = 0;
+    let previousProgress = -1;
 
     const frame = (now: number) => {
-      const rail = document.getElementById("services-rail");
-      if (hero && rail) {
-        const a = hero.getBoundingClientRect();
-        const r = rail.getBoundingClientRect();
-        const ax = a.left + a.width / 2;
-        const ay = a.top + a.height / 2;
-        const bx = r.left + r.width / 2;
-        const by = Math.min(Math.max(window.innerHeight * HEAD, r.top), r.bottom);
-
-        const k = Math.min(1, Math.max(0, window.scrollY / HANDOFF));
-        const e = k * k * (3 - 2 * k); // smoothstep
-        const bounce = reduce ? 0 : (1 - e) * 7 * (1 - Math.cos((now / 1800) * Math.PI * 2));
-        const tx = ax + (bx - ax) * e;
-        const ty = ay + (by - ay) * e + bounce;
-
-        if (!pos.init) {
-          pos.x = tx;
-          pos.y = ty;
-          pos.init = true;
-        }
-        pos.x += (tx - pos.x) * 0.35;
-        pos.y += (ty - pos.y) * 0.35;
-        el.style.transform = `translate(${pos.x - 5}px, ${pos.y - 5}px)`;
+      const bounds = rail.getBoundingClientRect();
+      const viewport = window.innerHeight;
+      // Start near the top of the viewport and finish near the bottom so the
+      // marker visibly advances through the page as well as along the rail.
+      const start = viewport * RAIL_START;
+      const end = Math.min(viewport * RAIL_END, start + bounds.height / 2);
+      const distance = Math.max(1, bounds.height - (end - start));
+      const progress = Math.min(1, Math.max(0, (start - bounds.top) / distance));
+      if (progress !== previousProgress) {
+        rail.style.setProperty("--services-progress", String(progress));
+        previousProgress = progress;
       }
+
+      let x = bounds.left + bounds.width / 2;
+      let y = bounds.top + bounds.height * progress;
+
+      const handoff = Math.min(1, Math.max(0, window.scrollY / HANDOFF));
+      if (handoff < 1 && progress === 0) {
+        const origin = hero.getBoundingClientRect();
+        const ease = handoff * handoff * (3 - 2 * handoff);
+        const bounce = reduce ? 0 : (1 - ease) * 7 * (1 - Math.cos((now / 1800) * Math.PI * 2));
+        x += (origin.left + origin.width / 2 - x) * (1 - ease);
+        y += (origin.top + origin.height / 2 - y) * (1 - ease) + bounce;
+      }
+      el.style.transform = `translate(${x - 5}px, ${y - 5}px)`;
       raf = requestAnimationFrame(frame);
     };
     raf = requestAnimationFrame(frame);
 
     return () => {
       cancelAnimationFrame(raf);
-      if (hero) hero.style.visibility = "";
+      hero.style.visibility = "";
+      rail.style.removeProperty("--services-progress");
     };
   }, []);
 

@@ -30,6 +30,7 @@ export default function IntroAnimation({ onComplete, children }: Props) {
   }, [onComplete]);
 
   useLayoutEffect(() => {
+    window.__dfResetOpeningScroll?.();
     const deadline = window.__dfIntroDeadline ?? 0;
     if (performance.now() >= deadline) {
       onCompleteRef.current();
@@ -58,6 +59,7 @@ export default function IntroAnimation({ onComplete, children }: Props) {
         new Promise((r) => setTimeout(r, FONT_TIMEOUT)),
       ]);
       if (cancelled || !canvasRef.current) return;
+      window.__dfResetOpeningScroll?.();
       if (performance.now() >= deadline || window.scrollY >= window.innerHeight / 2 ||
           !canvasRef.current.getContext("2d")) {
         finish();
