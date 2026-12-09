@@ -25,7 +25,7 @@
 }
 
 .title {
-  font-family: var(--font-title);
+  font-family: "STCaiyun", var(--font-body), sans-serif;
   font-weight: 400;
   font-size: clamp(1.75rem, 10vw, 9rem);
   line-height: 1.1;
@@ -33,13 +33,11 @@
 }
 :global(html[data-intro]) .title:not(.revealed) { opacity: 0; }
 
-/* dark: the hollow STCaiyun letters filled with the aura gradient */
 :global([data-theme="dark"]) .word {
   background: var(--aura);
-  -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
-  filter: drop-shadow(0 0 24px rgba(167, 139, 250, 0.35));
+  filter: drop-shadow(0 0 18px rgba(167, 139, 250, 0.45));
 }
 :global([data-theme="dark"]) .bit { background: #fff; }
 

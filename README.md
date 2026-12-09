@@ -36,18 +36,6 @@ One black square ties the whole page together:
 | Shared story parts (entry line, bit) | `src/components/landing/services/stories/common.tsx` |
 | Mouse effect | `src/components/interactive/CodeField.tsx` |
 
-## STCaiyun font — before going live
-The title font currently loads from onlinewebfonts.com. That file is the full
-Chinese font (~3 MB) and STCaiyun is a commercial SinoType font.
-
-1. Get a web licence for STCaiyun.
-2. Subset it to the glyphs you need (~10 KB):
-   `pip install fonttools brotli`
-   `pyftsubset STCAIYUN.TTF --text="Digital Melody" --flavor=woff2 --output-file=public/fonts/stcaiyun.woff2`
-3. In `src/app/globals.css`, put `url("/fonts/stcaiyun.woff2") format("woff2")`
-   first in the `@font-face` `src` list and remove the onlinewebfonts URLs
-   (and the `preconnect` in `src/app/[locale]/layout.tsx`).
-
 ## TODOS
 
 ## Call to action

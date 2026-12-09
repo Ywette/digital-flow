@@ -35,13 +35,12 @@ export function sampleText(wordEl: HTMLElement, baselineEl: HTMLElement): Target
     c.fillText(str[i], r.left - wr.left + pad, baseY - wr.top + pad);
   }
 
-  // STCaiyun has thin outline strokes → sample fine
   const step = Math.min(4, Math.max(2, Math.round(fontSize / 32)));
   const data = c.getImageData(0, 0, w, h).data;
   const out: Target[] = [];
   for (let y = step >> 1; y < h; y += step)
     for (let x = step >> 1; x < w; x += step)
-      if (data[(y * w + x) * 4 + 3] > 110)
+      if (data[(y * w + x) * 4 + 3] > 65)
         out.push({ x: wr.left - pad + x, y: wr.top - pad + y, size: step * 0.95 });
   return out;
 }
